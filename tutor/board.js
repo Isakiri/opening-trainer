@@ -3,7 +3,21 @@
 function dests(g) { const d = new Map(); for (const m of g.moves({ verbose: true })) { if (!d.has(m.from)) d.set(m.from, []); d.get(m.from).push(m.to); } return d; }
 const BRUSH = { green: 'green', red: 'red', blue: 'blue', yellow: 'yellow' };
 const GLYPH = { best: '★', brilliant: '!!', good: '!', inaccuracy: '?!', mistake: '?', blunder: '??' };
-function lichessUrl(fen, orient) { return 'https://lichess.org/analysis/standard/' + encodeURI(fen.replace(/ /g, '_')) + '?color=' + (orient === 'b' ? 'black' : 'white'); }
+// Lichess analysis link. With the game's moves (line = { start, sans }) it opens the whole game on Lichess at the shown move,
+// so the earlier moves are there too; otherwise just the position.
+function lichessUrl(fen, orient, line) {
+  const color = 'color=' + (orient === 'b' ? 'black' : 'white');
+  const key = f => f.split(' ').slice(0, 4).join(' ');
+  if (line && line.sans && line.sans.length && key(line.start || START) === key(START)) {
+    const g = new Chess(); let at = key(fen) === key(START) ? 0 : -1;
+    for (let i = 0; i < line.sans.length; i++) { if (!safeMove(g, line.sans[i])) break; if (at < 0 && key(g.fen()) === key(fen)) at = i + 1; }
+    if (at >= 0) {
+      const moves = g.history().map((s, i) => (i % 2 ? '' : (i / 2 + 1) + '. ') + s).join(' ');
+      return 'https://lichess.org/analysis/pgn/' + encodeURIComponent(moves) + '?' + color + '#' + at;
+    }
+  }
+  return 'https://lichess.org/analysis/standard/' + encodeURI(fen.replace(/ /g, '_')) + '?' + color;
+}
 function Board(el, { orientation = 'w', onMove, coords = SET.coords } = {}) {
   const wrap = h('div', { class: 'bwrap' });
   const evalbar = h('div', { class: 'evalbar', hidden: !SET.showEval }, h('i'), h('span'));
@@ -11,7 +25,7 @@ function Board(el, { orientation = 'w', onMove, coords = SET.coords } = {}) {
   const pbar = h('div', { class: 'pbar', hidden: true });
   const badgeEl = h('div', { class: 'badge', hidden: true });
   wrap.append(evalbar, h('div', { class: 'bsq' }, boardEl, badgeEl));
-  const lichess = h('a', { class: 'lichess', target: '_blank', rel: 'noopener', title: 'Open this position on Lichess\'s analysis board', onclick: () => { lichess.href = lichessUrl(B.shownFen || B.state.fen, B.orientation()); } }, 'Analyse on Lichess ↗');
+  const lichess = h('a', { class: 'lichess', target: '_blank', rel: 'noopener', title: 'Open this position on Lichess\'s analysis board', onclick: () => { lichess.href = lichessUrl(B.shownFen || B.state.fen, B.orientation(), B.line && B.line()); } }, 'Analyse on Lichess ↗');
   lichess.href = 'https://lichess.org/analysis';
   el.append(wrap, h('div', { class: 'btools' }, lichess), pbar);
   const cg = Chessground(boardEl, {

@@ -37,6 +37,7 @@ VIEWS.puzzles = ({ src = 'mine' } = {}) => {
   let list = nextPuzzles(src), i = 0, p = null, state = null, coach = null;
   if (!list.length && src === 'punish') list = nextPuzzles('mine');
   const board = Board(L.left, { onMove: (o, d) => onMove(o, d) });
+  board.line = () => p && S.games[p.gameId] ? { start: S.games[p.gameId].start || START, sans: S.games[p.gameId].sans } : null;
   const ctx = boardCtx(board, () => state ? state.fen : START, 'a puzzle from the student\'s own games');
   const tabs = h('div', { class: 'seg' }, [['mine', 'From my mistakes'], ['punish', 'Punish'], ['starter', 'Starter set']].map(([k, l]) => h('button', { class: k === src ? 'on' : '', onclick: () => go('puzzles', { src: k }) }, l)));
   const msg = h('div', { class: 'pmsg' }); const acts = h('div', { class: 'row' }); const score = h('div', { class: 'muted small' });
@@ -88,7 +89,7 @@ VIEWS.puzzles = ({ src = 'mine' } = {}) => {
     planTick(src === 'punish' ? 'punish' : 'puzzles'); logActivity('puzzles', 0);
     const th = p.motifs && p.motifs.length ? p.motifs.map(x => MOTIF_NICE[x] || x).join(', ') : null;
     msg.innerHTML = ''; msg.append(h('b', { class: 'okc' }, `✓ Solved with ${san}. `), th ? `Theme: ${th}. ` : '', p.src === 'mine' ? 'Next time this pattern comes up in a game, you\'ll know it.' : '');
-    acts.innerHTML = ''; acts.append(Btn('Next puzzle', next, 'pri sm'), Btn('Why does it work?', () => openCoach(`Why does ${san} work in this puzzle? What's the pattern I should remember?`), 'sm'), p.gameId && S.games[p.gameId] ? Btn('See the game', () => go('review', { id: p.gameId }), 'sm ghost') : null);
+    acts.innerHTML = ''; acts.append(Btn('Next puzzle', next, 'pri sm'), Btn('Why does it work?', () => openCoach(`Why does ${san} work in this puzzle? What's the pattern I should remember?`), 'sm'), p.gameId && S.games[p.gameId] ? Btn('See the game', () => go('review', { id: p.gameId }), 'sm ghost') : '');
     score.textContent = `This session: ${solvedNow}/${tried} solved first try`;
   }
   function openCoach(q) {
@@ -155,6 +156,7 @@ VIEWS.ton = () => {
   const L = trainLayout('Tactic or not?', 'Positions from real games. Only some hold a tactic. Decide, then play your move.');
   const cand = tonCandidates(); let st = null, n = 0;
   const board = Board(L.left, { onMove: (o, d) => onMove(o, d) });
+  board.line = () => st && st.src && S.games[st.src.gameId] ? { start: S.games[st.src.gameId].start || START, sans: S.games[st.src.gameId].sans } : null;
   const msg = h('div', { class: 'pmsg' }), acts = h('div', { class: 'row' }), score = h('div', { class: 'muted small' });
   L.panel.append(msg, acts, score);
   const coachHost = h('div'); L.right.append(coachHost);
@@ -191,7 +193,7 @@ VIEWS.ton = () => {
     msg.innerHTML = '';
     msg.append(h('b', { class: rightCall ? 'okc' : 'badc' }, rightCall ? '✓ Right call. ' : '✗ Wrong call. '), st.tactic ? `There was a tactic: ${sanLineText(st.fen, best.san.slice(0, 4))} (${st.mt.motifs.map(x => MOTIF_NICE[x] || x).join(', ').toLowerCase()}). ` : `No tactic here. A good move was ${best.san[0]}${st.a.lines[1] ? ' or ' + st.a.lines[1].san[0] : ''}. `,
       h('br'), goodMove ? `Your ${m.san} was ${r.moves[0].grade}.` : `Your ${m.san} was a ${r.moves[0].grade} (${r.moves[0].score}).`,
-      !st.tactic && !st.call ? '' : !st.tactic ? h('div', { class: 'small muted' }, 'Lesson: looking for tactics is right, but when there isn\'t one, a calm improving move beats a forced attack.') : !st.call ? h('div', { class: 'small muted' }, 'Lesson: before every move, check all checks, captures and threats. That\'s how you spot these in games.') : null);
+      !st.tactic && !st.call ? '' : !st.tactic ? h('div', { class: 'small muted' }, 'Lesson: looking for tactics is right, but when there isn\'t one, a calm improving move beats a forced attack.') : !st.call ? h('div', { class: 'small muted' }, 'Lesson: before every move, check all checks, captures and threats. That\'s how you spot these in games.') : '');
     board.draw([{ from: best.pv[0].slice(0, 2), to: best.pv[0].slice(2, 4), color: 'green' }], []);
     acts.innerHTML = ''; acts.append(Btn('Next position', next, 'pri sm'), Btn('Explain', () => { coachHost.innerHTML = ''; const host = coachHost; const c = CoachPanel(boardCtx(board, () => st.fen, 'a "tactic or not?" exercise')); host.append(c.el); c.send(st.tactic ? 'Explain the tactic in this position and how I could have spotted it.' : 'Why is there no tactic here, and what is the best plan?', 'pos'); }, 'sm'));
     score.textContent = `${S.ton.ok}/${S.ton.n} right overall`;
@@ -236,6 +238,7 @@ function sparPlay(arg) {
   if (arg.fen) { startFen = arg.fen; me = arg.me || new Chess(arg.fen).turn(); book = []; }
   const g = new Chess(startFen); const sans = []; let over = false, pending = null;
   const board = Board(L.left, { orientation: me, onMove: (o, d) => userMove(o, d) });
+  board.line = () => ({ start: startFen, sans });
   const msg = h('div', { class: 'pmsg' }), acts = h('div', { class: 'row' }), movesEl = h('div', { class: 'movelist' });
   L.panel.append(msg, acts, movesEl);
   msg.append(note ? h('div', {}, note) : h('div', {}, `You're ${sideName(me)}. ${book.length ? 'Kit will steer into the ' + OPENINGS[SPAR.opening][0] + '. ' : ''}Good luck!`));
@@ -251,7 +254,7 @@ function sparPlay(arg) {
     if (over) return;
     const ply = sans.length;
     if (book[ply] && startFen === START) { const m = safeMove(g, book[ply]); if (m) { sans.push(m.san); beep(m.captured ? 'capture' : 'move'); return turn(); } }
-    const mv = await humanMove(g.fen(), SPAR.rating || myRating(), SPAR.style, SPAR.trades);
+    const mv = await humanMove(g.fen(), SPAR.rating || myRating(), SPAR.style, SPAR.trades, startFen === START ? g.history({ verbose: true }).map(x => x.from + x.to) : null);
     if (over) return;
     const m = mv && safeMove(g, uciToObj(mv)); if (!m) { const any = g.moves({ verbose: true })[0]; if (!any) return turn(); g.move(any); sans.push(any.san); } else { sans.push(m.san); beep(m.captured ? 'capture' : 'move'); }
     turn();
@@ -292,34 +295,63 @@ function sparPlay(arg) {
   Engine.whenReady().then(ok => { if (!ok) { msg.textContent = 'Stockfish couldn\'t start here, so Kit can\'t play in this view.'; return; } turn(); });
   return () => { over = true; board.destroy(); };
 }
-// Human-like move choice: Stockfish's top moves, picked with a temperature that fits the rating, flavoured by style.
-async function humanMove(fen, rating, style, trades) {
+// Kit's move choice, tuned to play like a human of the chosen rating.
+// Targets (Lichess averages): accuracy about 70% at 1000, 80% at 1500, 87% at 2000, with roughly 2-3 blunders a game at
+// 1000, 1-1.5 at 1500 and under 1 at 2000. Kit opens with normal moves and never blunders in the first moves of a game.
+const KIT = {
+  blunder: r => clamp(0.16 * Math.exp(-(r - 800) / 520), 0.008, 0.16),  // chance per move of a real blunder
+  mistake: r => clamp(0.22 * Math.exp(-(r - 800) / 650), 0.03, 0.25),    // chance per move of a clear mistake
+  temp: r => clamp(7 * Math.exp(-(r - 800) / 600), 0.8, 8),             // spread among the reasonable moves (win%)
+  worst: r => clamp(55 - (r - 800) / 30, 20, 60),                       // the largest loss a blunder can be (win%)
+};
+// first moves people actually play, so the game starts like a real one
+const KIT_BOOK = {
+  '': [['e2e4', 45], ['d2d4', 35], ['g1f3', 10], ['c2c4', 10]],
+  'e2e4': [['e7e5', 40], ['c7c5', 30], ['e7e6', 12], ['c7c6', 10], ['d7d5', 8]],
+  'd2d4': [['d7d5', 45], ['g8f6', 45], ['e7e6', 10]],
+  'g1f3': [['d7d5', 45], ['g8f6', 45], ['c7c5', 10]],
+  'c2c4': [['e7e5', 35], ['g8f6', 40], ['c7c5', 25]],
+};
+const pickW = list => { let r = Math.random() * list.reduce((s, x) => s + x[1], 0); for (const x of list) if ((r -= x[1]) <= 0) return x[0]; return list[0][0]; };
+async function humanMove(fen, rating, style, trades, hist) {
   const g = new Chess(fen); const me = g.turn();
-  const depth = rating < 1000 ? 6 : rating < 1400 ? 8 : rating < 1900 ? 10 : 12;
-  const a = await analyse(fen, { depth, multipv: rating < 1500 ? 6 : 5, tag: 'play' });
+  const ply = plyOf(fen);
+  if (hist && ply < 2) { const bk = KIT_BOOK[hist.join(' ')]; if (bk) { const u = pickW(bk); if (safeMove(new Chess(fen), uciToObj(u))) return u; } }
+  const legal = g.moves().length; if (!legal) return null;
+  const a = await analyse(fen, { depth: rating >= 1800 ? 10 : 9, multipv: Math.min(legal, 40), tag: 'play' });
   if (!a || !a.lines.length) return null;
   const best = povWin(a.lines[0].cp, me);
-  const T = clamp(11 - (rating - 600) / 220, 0.6, 11); // win% scale
-  const blunderP = clamp(0.14 - (rating - 600) / 14000, 0.004, 0.14);
-  let cands = a.lines.map(l => ({ uci: l.pv[0], loss: Math.max(0, best - povWin(l.cp, me)) }));
-  if (Math.random() < blunderP) { // an honest human slip: a plausible-looking legal move
-    const all = g.moves({ verbose: true }).filter(m => !cands.some(c => c.uci === m.from + m.to));
-    const plausible = all.filter(m => m.captured || m.san.includes('+') || 'nbq'.includes(m.piece));
-    const pickM = (plausible.length ? plausible : all)[Math.floor(Math.random() * (plausible.length || all.length))];
-    if (pickM) return pickM.from + pickM.to + (pickM.promotion || '');
+  const all = a.lines.map(l => {
+    const m = safeMove(new Chess(fen), uciToObj(l.pv[0]));
+    const cpl = (me === 'w' ? 1 : -1) * (a.lines[0].cp - l.cp);
+    return m && { uci: l.pv[0], m, loss: Math.max(0, best - povWin(l.cp, me)), cpl: isMateCp(a.lines[0].cp) || isMateCp(l.cp) ? 0 : cpl };
+  }).filter(Boolean);
+  const noCastle = !g.fen().split(' ')[2].includes(me === 'w' ? 'K' : 'k') && !g.fen().split(' ')[2].includes(me === 'w' ? 'Q' : 'q');
+  const odd = c => c.m.piece === 'k' && !c.m.flags.includes('k') && !c.m.flags.includes('q') && ply < 50 && !noCastle; // pointless king walks
+  const pick = (list, wf) => { const w = list.map(wf); let r = Math.random() * w.reduce((s, x) => s + x, 0); for (let i = 0; i < list.length; i++) if ((r -= w[i]) <= 0) return list[i].uci; return list[0].uci; };
+  const ph = clamp((ply - 10) / 10, 0, 1); // errors fade in after the opening moves
+  const roll = Math.random();
+  // a blunder or a mistake: a real move with a real cost, never an absurd one
+  // windows in win% and, for lopsided positions where win% barely moves, in centipawns
+  const errWin = roll < KIT.blunder(rating) * ph ? [18, KIT.worst(rating), 280, 800] : roll < (KIT.blunder(rating) + KIT.mistake(rating)) * ph ? [10, 18, 120, 280] : null;
+  if (errWin) {
+    const inWin = c => !odd(c) && c.loss <= errWin[1] && (c.loss >= errWin[0] || (c.cpl >= errWin[2] && c.cpl <= errWin[3]));
+    const bad = all.filter(inWin);
+    // prefer moves that look active or natural: captures, checks, central pushes and piece moves forward
+    if (bad.length) return pick(bad, c => (c.m.captured ? 2 : 1) * (c.m.san.includes('+') ? 1.5 : 1) * (c.m.piece === 'q' && c.loss > 30 ? 0.5 : 1));
   }
+  const T = KIT.temp(rating) * (ply < 12 ? 0.6 : 1);
+  // normal moves: the few moves a player of this level would actually consider, not every quiet move on the board
+  const top = ply < 12 ? 3 : Math.round(clamp(8 - (rating - 800) / 300, 3, 8));
+  const ok = all.filter((c, i) => i === 0 || (i < top && c.loss < 8 && !odd(c)));
   const mat = material(g); const ahead = mat[me] - mat[opp(me)];
-  const w = cands.map(c => {
-    const m = safeMove(new Chess(fen), uciToObj(c.uci)); let bonus = 1;
-    if (m) {
-      const toward = me === 'w' ? +m.to[1] - +m.from[1] : +m.from[1] - +m.to[1];
-      if (style === 'attacking') { if (m.san.includes('+')) bonus *= 1.6; if (m.captured) bonus *= 1.2; if (toward > 0 && m.piece !== 'k') bonus *= 1.15; }
-      if (style === 'solid') { if (toward < 0 && m.piece !== 'k') bonus *= 1.1; if (c.loss < 2) bonus *= 1.3; if (m.san.includes('+')) bonus *= 0.85; }
-      if (m.captured && VAL[m.captured] === VAL[m.piece]) { if (trades === 'trades' || ahead >= 2) bonus *= 1.5; if (trades === 'keeps') bonus *= 0.6; }
-    }
+  return pick(ok, c => {
+    const m = c.m; let bonus = 1;
+    const toward = me === 'w' ? +m.to[1] - +m.from[1] : +m.from[1] - +m.to[1];
+    if (style === 'attacking') { if (m.san.includes('+')) bonus *= 1.6; if (m.captured) bonus *= 1.2; if (toward > 0 && m.piece !== 'k') bonus *= 1.15; }
+    if (style === 'solid') { if (toward < 0 && m.piece !== 'k') bonus *= 1.1; if (c.loss < 2) bonus *= 1.3; if (m.san.includes('+')) bonus *= 0.85; }
+    if (m.captured && VAL[m.captured] === VAL[m.piece]) { if (trades === 'trades' || ahead >= 2) bonus *= 1.5; if (trades === 'keeps') bonus *= 0.6; }
+    if (ply < 16 && /^[a-h]/.test(m.san) && 'abgh'.includes(m.from[0]) && !m.captured) bonus *= 0.35; // early flank pawn pushes are rare
     return Math.exp(-c.loss / T) * bonus;
   });
-  let r = Math.random() * w.reduce((s, x) => s + x, 0);
-  for (let i = 0; i < cands.length; i++) { if ((r -= w[i]) <= 0) return cands[i].uci; }
-  return cands[0].uci;
 }

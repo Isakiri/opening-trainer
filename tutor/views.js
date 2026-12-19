@@ -197,6 +197,7 @@ VIEWS.review = ({ id }) => {
   const L = anaLayout(main, [h('button', { class: 'back', onclick: () => go('games') }, '← Games'),
     h('div', {}, h('h2', {}, `${gm.white}${gm.we ? ' (' + gm.we + ')' : ''} – ${gm.black}${gm.be ? ' (' + gm.be + ')' : ''}`), h('small', { class: 'muted' }, [gm.res, gm.opening, gm.date, gm.tc].filter(Boolean).join(' · '), gm.url ? [' · ', h('a', { href: gm.url, target: '_blank', rel: 'noopener' }, 'original ↗')] : null))]);
   const board = Board(L.left, { orientation: gm.me, onMove: (o, d) => onBoardMove(o, d) });
+  board.line = () => ({ start: gm.start || START, sans: gm.sans });
   const mnav = h('div', { class: 'nav2' }), info = h('div', { class: 'minfo' }), graphHost = h('div');
   L.left.append(navBar([['⏮', 'Start', () => to(0)], ['◀', 'Back (←)', () => to(ply - 1)], ['▶', 'Forward (→)', () => to(ply + 1)], ['⏭', 'End', () => to(fens.length - 1)], ['⇅', 'Flip (F)', () => { board.flip(); badge(); }]]), info, mnav, graphHost);
   const eng = EnginePanel(board);
@@ -329,6 +330,7 @@ VIEWS.coach = (arg) => {
   let startFen = arg.fen || START, hist = [], idx = -1, g = new Chess(startFen), quizCb = null;
   const L = anaLayout(main);
   const board = Board(L.left, { orientation: arg.orient || 'w', onMove: (o, d) => onMove(o, d) });
+  board.line = () => ({ start: startFen, sans: hist });
   const status = h('div', { class: 'gline muted' }, '');
   L.left.append(navBar([['⏮', 'Start', () => nav(-999)], ['◀', 'Back (←)', () => nav(-1)], ['▶', 'Forward (→)', () => nav(1)], ['⏭', 'End', () => nav(999)], ['⇅', 'Flip (F)', () => board.flip()]]),
     h('div', { class: 'row' }, Btn('Load PGN / FEN', loadDlg, 'sm'), Btn('Save PGN', savePgn, 'sm'), Btn('Play vs sparring partner', () => go('spar'), 'sm'), Btn('New', () => { startFen = START; hist = []; idx = -1; show(); }, 'sm ghost')), status);
