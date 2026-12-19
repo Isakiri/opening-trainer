@@ -12,7 +12,7 @@ VIEWS.train = () => {
       card('👻', 'Ghost puzzles', 'The board stays two moves behind. Picture the position, then find the tactic.', `${S.ghost.ok}/${S.ghost.n} solved`, () => go('ghost')),
       card('❓', 'Tactic or not?', 'In a real game nobody says "puzzle". Decide if there\'s a tactic, then play the move.', `${S.ton.ok}/${S.ton.n} right`, () => go('ton')),
       card('♟', 'Sparring partner', 'Kit plays human-like moves at your level, in the style you pick. Practise an opening or a position from your games.', `${S.spar.played} games played`, () => go('spar')),
-      card('💬', 'Ask the coach', 'Any position, any question. Stockfish calculates, Claude explains.', 'Analysis board', () => go('coach')),
+      card('💬', 'Ask the coach', 'Any position: live Stockfish lines, and a coach that explains them in words.', 'Analysis board', () => go('coach')),
       h('a', { class: 'card tcard', href: OPENINGS_URL, target: '_blank', rel: 'noopener' }, h('div', { class: 'ticon' }, '📖'), h('h3', {}, 'Openings'), h('p', {}, 'Your repertoire trainer: learn and review your lines with spaced repetition.'), h('small', { class: 'muted' }, 'Opens the Opening Trainer'))),
     themeTable());
 };

@@ -2,7 +2,7 @@
 // Usage: node build.js <outDir>
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const SRC = __dirname, OUT = process.argv[2] || path.join(SRC, '..', '..', 'dist-tutor');
-const JS = ['puzzles.js', 'core.js', 'games.js', 'coach.js', 'board.js', 'views.js', 'train.js', 'main.js'];
+const JS = ['puzzles.js', 'core.js', 'insight.js', 'games.js', 'coach.js', 'board.js', 'views.js', 'train.js', 'main.js'];
 const read = f => fs.readFileSync(path.join(SRC, f), 'utf8');
 // 1. service worker for the website (lists every file, versioned by content hash)
 const files = ['index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', ...JS, ...fs.readdirSync(path.join(SRC, 'vendor')).map(f => 'vendor/' + f)];
