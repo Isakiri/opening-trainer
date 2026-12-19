@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Tutor</title>
+<meta name="description" content="Your personal chess tutor: imports your Lichess and Chess.com games, analyses them with Stockfish, writes your player report, builds a weekly plan, and explains any move with an AI coach. Puzzles from your own mistakes, ghost puzzles, tactic or not, and a human-like sparring partner.">
+<meta name="theme-color" content="#0b2545">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!--CSS-->
+<link rel="stylesheet" href="vendor/chessground.base.css">
+<link rel="stylesheet" href="vendor/chessground.cburnett.css">
+<link rel="stylesheet" href="style.css">
+<!--/CSS-->
+</head>
+<body>
+<header class="top">
+  <button class="logo" data-go="home" aria-label="Home"><span class="mark">♞</span><span class="word">Chess Tutor</span></button>
+  <nav class="tabs" aria-label="Main">
+    <button data-go="home">Today</button>
+    <button data-go="games">Games</button>
+    <button data-go="report">Report</button>
+    <button data-go="train">Train</button>
+    <button data-go="coach">Coach</button>
+    <button data-go="settings" aria-label="Settings">⚙</button>
+  </nav>
+</header>
+<main id="main"><p class="loading">Loading…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<!--JS-->
+<script src="vendor/chess.global.js"></script>
+<script src="vendor/chessground.global.js"></script>
+<script src="puzzles.js"></script>
+<script src="core.js"></script>
+<script src="games.js"></script>
+<script src="coach.js"></script>
+<script src="board.js"></script>
+<script src="views.js"></script>
+<script src="train.js"></script>
+<script src="main.js"></script>
+<!--/JS-->
+</body>
+</html>
