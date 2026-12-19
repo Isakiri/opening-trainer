@@ -5317,7 +5317,7 @@ function CoachPanel(ctx, opts = {}) {
   const lvlSel = h('select', { class: 'sm', 'aria-label': 'How much detail', title: 'How much detail', onchange: () => { SET.level = lvlSel.value; saveSet(); toast(`Coach: ${LEVELS[SET.level].name.toLowerCase()} answers`); } },
     Object.entries(LEVELS).map(([k, s]) => h('option', { value: k }, s.name)));
   lvlSel.value = lvl();
-  let busy = false, hintFen = null, hintLevel = 0, quiz = null;
+  let busy = false, hintFen = null, hintLevel = 0, quiz = null, chatFen = null;
   const el = h('div', { class: 'coachp' },
     h('div', { class: 'coach-head' }, h('b', {}, 'Coach'), h('span', { class: 'pill eng' }, 'Stockfish 19'), h('span', { class: 'sp' }), lvlSel),
     log, quick, h('form', { class: 'ask', onsubmit: e => { e.preventDefault(); send(input.value); } }, input, sendBtn));
@@ -5362,6 +5362,8 @@ function CoachPanel(ctx, opts = {}) {
   }
   async function run(label, kind, extra, note) {
     if (busy) return;
+    if (chatFen && ctx.fen() !== chatFen) log.innerHTML = ''; // a new position: start a fresh conversation
+    chatFen = ctx.fen();
     bubble('user', label);
     const body = h('div', { class: 'body' }, h('span', { class: 'typing' }, 'Stockfish is thinking…'));
     const msg = bubble('coach', body);
@@ -5387,6 +5389,7 @@ function CoachPanel(ctx, opts = {}) {
     if (busy || !ctx.startQuiz) return;
     const fen = ctx.fen(); const g = new Chess(fen); if (g.isGameOver()) return;
     quiz = { fen, tries: 0 };
+    if (chatFen && fen !== chatFen) log.innerHTML = ''; chatFen = fen;
     bubble('user', 'Quiz me');
     bubble('coach', renderCoachText(`**Your turn.** Find the best move for ${sideName(g.turn())} and play it on the board. Check the forcing moves first: checks, captures and threats.`, ctx));
     setQuick([['Hint', () => run('Hint', 'hint')], ['Give up', () => { endQuiz(); run('Show me the answer', 'best'); }], ['Stop quiz', () => { endQuiz(); defaultQuick(); }, 'ghost']]);
@@ -6137,8 +6140,9 @@ VIEWS.ton = () => {
   const board = Board(L.left, { onMove: (o, d) => onMove(o, d) });
   const msg = h('div', { class: 'pmsg' }), acts = h('div', { class: 'row' }), score = h('div', { class: 'muted small' });
   L.panel.append(msg, acts, score);
+  const coachHost = h('div'); L.right.append(coachHost);
   async function next() {
-    acts.innerHTML = ''; msg.textContent = 'Finding a position…'; board.clearDraw();
+    acts.innerHTML = ''; coachHost.innerHTML = ''; msg.textContent = 'Finding a position…'; board.clearDraw();
     const wantYes = Math.random() < 0.5 || !cand.no.length;
     for (let tries = 0; tries < 8; tries++) {
       const src = (wantYes ? cand.yes : cand.no).shift() || cand.yes.shift() || cand.no.shift(); if (!src) break;
@@ -6172,7 +6176,7 @@ VIEWS.ton = () => {
       h('br'), goodMove ? `Your ${m.san} was ${r.moves[0].grade}.` : `Your ${m.san} was a ${r.moves[0].grade} (${r.moves[0].score}).`,
       !st.tactic && !st.call ? '' : !st.tactic ? h('div', { class: 'small muted' }, 'Lesson: looking for tactics is right, but when there isn\'t one, a calm improving move beats a forced attack.') : !st.call ? h('div', { class: 'small muted' }, 'Lesson: before every move, check all checks, captures and threats. That\'s how you spot these in games.') : null);
     board.draw([{ from: best.pv[0].slice(0, 2), to: best.pv[0].slice(2, 4), color: 'green' }], []);
-    acts.innerHTML = ''; acts.append(Btn('Next position', next, 'pri sm'), Btn('Explain', () => { const host = h('div'); L.right.append(host); const c = CoachPanel(boardCtx(board, () => st.fen, 'a "tactic or not?" exercise')); host.append(c.el); c.send(st.tactic ? 'Explain the tactic in this position and how I could have spotted it.' : 'Why is there no tactic here, and what is the best plan?', 'pos'); }, 'sm'));
+    acts.innerHTML = ''; acts.append(Btn('Next position', next, 'pri sm'), Btn('Explain', () => { coachHost.innerHTML = ''; const host = coachHost; const c = CoachPanel(boardCtx(board, () => st.fen, 'a "tactic or not?" exercise')); host.append(c.el); c.send(st.tactic ? 'Explain the tactic in this position and how I could have spotted it.' : 'Why is there no tactic here, and what is the best plan?', 'pos'); }, 'sm'));
     score.textContent = `${S.ton.ok}/${S.ton.n} right overall`;
   }
   next();
