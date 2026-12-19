@@ -1,0 +1,4 @@
+const V = 'ct-c429936a17', FILES = ["./","index.html","style.css","manifest.webmanifest","icon.svg","puzzles.js","core.js","games.js","coach.js","board.js","views.js","train.js","main.js","vendor/chess.global.js","vendor/chessground.base.css","vendor/chessground.cburnett.css","vendor/chessground.global.js","vendor/stockfish-19-lite-single.js","vendor/stockfish-19-lite-single.wasm"];
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (u.origin !== location.origin || e.request.method !== 'GET') return; e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request))); });
