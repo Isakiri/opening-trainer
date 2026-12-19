@@ -1,0 +1,96 @@
+# Modern Defense for Black. TIER | name | moves {notes}. "=" locks a repertoire choice from engine replacement.
+E | Classical: 4.Nf3 | e4 {White takes the center.} =g6 {The Modern Defense. Let White build a center, then attack it.} d4 =Bg7 {The bishop on the long diagonal is the heart of this opening. It pressures d4 and later e5.} Nc3 =d6 {Control e5 and keep every option: ...a6 and ...b5, ...c5, or ...e5.} Nf3 {The calm classical setup.} =a6 {Prepare ...b5 to gain queenside space and put the bishop on b7.} Be2 =b5 {Grab space. Next ...Bb7 doubles the pressure on e4 and d4.}
+E | Classical: 4.Be3 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 {White heads for Qd2 and a kingside attack.} =a6 {Start the queenside play straight away.} Qd2 =Nd7 {Keep the knight flexible: it supports ...b5, ...c5 or ...e5.}
+E | Austrian: 4.f4 | e4 =g6 d4 =Bg7 Nc3 =d6 f4 {The Austrian setup: a huge center, but it can become a target.} =a6 {Get ready for ...b5 and pressure on e4.} Nf3 =b5 {Space and a target: e4.}
+E | 4.Bc4 | e4 =g6 d4 =Bg7 Nc3 =d6 Bc4 {The bishop eyes f7.}
+E | 4.Bg5 | e4 =g6 d4 =Bg7 Nc3 =d6 Bg5 {A sharp idea: White wants Qd2 and Bh6.}
+E | 3.Nf3 | e4 =g6 d4 =Bg7 Nf3 =d6 {Same setup.} Bc4
+E | 3.c3 | e4 =g6 d4 =Bg7 c3 {White props up d4.} =d6 f4
+E | 3.c4 | e4 =g6 d4 =Bg7 c4 {A big center with c4. Strike back in the middle.} =d6 Nc3 =e5 {Hit d4 straight away. Use the moment before White castles.} Nf3
+E | 3.f4 | e4 =g6 d4 =Bg7 f4 =d6 Nf3
+E | 3.Be3 | e4 =g6 d4 =Bg7 Be3 =d6 c3
+E | 3.Bc4 | e4 =g6 d4 =Bg7 Bc4 {Watch out: Qf3 can hit f7.} =d6 Qf3 =e6 {Block the f7 attack with a pawn. Calm and solid.}
+E | 2.Nc3 | e4 =g6 Nc3 =Bg7 f4 {White goes for a quick f4.}
+E | 2.Nf3 | e4 =g6 Nf3 =Bg7 c3 =d6
+E | 2.f4 | e4 =g6 f4 =Bg7 {Stockfish slightly prefers 2...d5 here, but ...Bg7 keeps you in your own system and is perfectly playable.} Nf3 =d6
+E | 1.d4: 2.c4 | d4 =g6 {The Modern against 1.d4.} c4 =Bg7 Nc3 =d6 e4 {White builds the big center.}
+E | 1.d4: 2.Nf3 3.Bf4 | d4 =g6 Nf3 =Bg7 Bf4 =d6 e3 =Nd7 {Prepare ...e5 to blunt the f4 bishop.}
+E | 1.d4: 2.Nf3 3.g3 | d4 =g6 Nf3 =Bg7 g3 =d6 Bg2
+E | 1.d4: 2.Bf4 | d4 =g6 Bf4 =Bg7 e3 =d6
+E | 1.d4: 2.Nf3 3.c4 | d4 =g6 Nf3 =Bg7 c4 =d6 Nc3
+E | 1.d4: 2.Bg5 | d4 =g6 Bg5 =Bg7
+E | 2.c4 | e4 =g6 c4 =Bg7 d4 =d6 Nc3 =e5
+E | Classical: 4.Nf3 5.Bd3 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 Bd3
+E | Classical: 4.Be3 5.f3 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 =a6 f3
+E | 3.c4 5.Nge2 | e4 =g6 d4 =Bg7 c4 =d6 Nc3 =e5 Nge2
+E | 3.c4 5.d5 | e4 =g6 d4 =Bg7 c4 =d6 Nc3 =e5 d5
+A | Classical: 4.Nf3 5.a4 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 a4
+A | Classical: 4.Nf3 5.h3 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 h3
+A | Classical: 4.Nf3 5.Be3 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 Be3
+A | Classical: 4.Nf3 5.Bc4 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 Bc4
+A | Classical: 4.Be3 5.Nf3 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 =a6 Nf3
+A | Classical: 4.Be3 5.a4 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 =a6 a4
+A | Classical: 4.Be3 5.h4 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 =a6 h4
+A | Austrian: 5.Bd3 | e4 =g6 d4 =Bg7 Nc3 =d6 f4 =a6 Bd3
+A | Austrian: 5.a4 | e4 =g6 d4 =Bg7 Nc3 =d6 f4 =a6 a4
+A | 4.g3 | e4 =g6 d4 =Bg7 Nc3 =d6 g3
+A | 4.h4 | e4 =g6 d4 =Bg7 Nc3 =d6 h4
+A | 4.Nge2 | e4 =g6 d4 =Bg7 Nc3 =d6 Nge2
+A | 4.Be2 | e4 =g6 d4 =Bg7 Nc3 =d6 Be2
+A | 3.Nf3 4.Be2 | e4 =g6 d4 =Bg7 Nf3 =d6 Be2
+A | 3.Nf3 4.c3 | e4 =g6 d4 =Bg7 Nf3 =d6 c3
+A | 3.Nf3 4.h3 | e4 =g6 d4 =Bg7 Nf3 =d6 h3
+A | 3.c3 4.Nf3 | e4 =g6 d4 =Bg7 c3 =d6 Nf3
+A | 3.c3 4.Be3 | e4 =g6 d4 =Bg7 c3 =d6 Be3
+A | 3.f4 4.c3 | e4 =g6 d4 =Bg7 f4 =d6 c3
+A | 3.Be3 4.Qd2 | e4 =g6 d4 =Bg7 Be3 =d6 Qd2
+A | 3.Bc4 4.Nf3 | e4 =g6 d4 =Bg7 Bc4 =d6 Nf3
+A | 3.h4 | e4 =g6 d4 =Bg7 h4
+A | 2.h4 | e4 =g6 h4 {The aggressive h-pawn push.}
+A | 2.Bc4 | e4 =g6 Bc4 =Bg7 Qf3
+A | 2.Nc3 3.d4 | e4 =g6 Nc3 =Bg7 d4 =d6 f4
+A | 1.d4: 2.c4 4.Nf3 | d4 =g6 c4 =Bg7 Nc3 =d6 Nf3
+A | 1.d4: 2.c4 3.Nf3 | d4 =g6 c4 =Bg7 Nf3 =d6
+A | 1.d4: 2.c4 4.g3 | d4 =g6 c4 =Bg7 Nc3 =d6 g3
+A | 1.d4: 2.Nf3 3.c3 | d4 =g6 Nf3 =Bg7 c3 =d6
+A | 1.d4: 2.Nf3 3.Bg5 | d4 =g6 Nf3 =Bg7 Bg5
+A | 1.d4: 2.Nf3 3.e3 | d4 =g6 Nf3 =Bg7 e3 =d6
+A | 1.d4: 2.e3 | d4 =g6 e3 =Bg7
+F | 1.c4 | c4 =g6 Nc3 =Bg7 g3
+F | 1.c4 2.d4 | c4 =g6 d4 =Bg7 e4 =d6 Nc3
+F | 1.Nf3 | Nf3 =g6 g3 =Bg7 Bg2
+F | 1.Nf3 2.c4 | Nf3 =g6 c4 =Bg7 Nc3
+F | 1.Nf3 2.e4 | Nf3 =g6 e4 =Bg7 d4 =d6 Nc3
+F | Classical: 4.Nf3 5.Be2 6.O-O Bb7 7.Re1 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 Be2 =b5 O-O =Bb7 Re1
+F | Classical: 4.Nf3 5.Be2 6.a4 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 Be2 =b5 a4
+F | Classical: 4.Nf3 5.Be2 6.e5 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 Be2 =b5 e5
+F | Classical: 4.Nf3 5.Be2 6.Be3 | e4 =g6 d4 =Bg7 Nc3 =d6 Nf3 =a6 Be2 =b5 Be3
+F | Classical: 4.Be3 5.Qd2 6.f3 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 =a6 Qd2 =Nd7 f3
+F | Classical: 4.Be3 5.Qd2 6.Nf3 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 =a6 Qd2 =Nd7 Nf3
+F | Classical: 4.Be3 5.Qd2 6.a4 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 =a6 Qd2 =Nd7 a4
+F | Classical: 4.Be3 5.Qd2 6.h4 | e4 =g6 d4 =Bg7 Nc3 =d6 Be3 =a6 Qd2 =Nd7 h4
+F | Austrian: 5.Nf3 6.Bd3 | e4 =g6 d4 =Bg7 Nc3 =d6 f4 =a6 Nf3 =b5 Bd3
+F | Austrian: 5.Nf3 6.Be2 | e4 =g6 d4 =Bg7 Nc3 =d6 f4 =a6 Nf3 =b5 Be2
+F | Austrian: 5.Nf3 6.a4 | e4 =g6 d4 =Bg7 Nc3 =d6 f4 =a6 Nf3 =b5 a4
+F | Austrian: 5.Be3 | e4 =g6 d4 =Bg7 Nc3 =d6 f4 =a6 Be3
+F | 3.c4 5.dxe5 | e4 =g6 d4 =Bg7 c4 =d6 Nc3 =e5 dxe5
+F | 3.c4 5.Be3 | e4 =g6 d4 =Bg7 c4 =d6 Nc3 =e5 Be3
+F | 3.c4 4.Nf3 | e4 =g6 d4 =Bg7 c4 =d6 Nf3
+F | 3.c4 4.Be3 | e4 =g6 d4 =Bg7 c4 =d6 Be3
+F | 4.Bc4 5.Qe2 | e4 =g6 d4 =Bg7 Nc3 =d6 Bc4 =Nf6 Qe2
+F | 4.Bg5 5.Qd2 | e4 =g6 d4 =Bg7 Nc3 =d6 Bg5 =a6 Qd2
+F | 4.f3 | e4 =g6 d4 =Bg7 Nc3 =d6 f3
+F | 4.Bd3 | e4 =g6 d4 =Bg7 Nc3 =d6 Bd3
+F | 3.Nf3 4.Bd3 | e4 =g6 d4 =Bg7 Nf3 =d6 Bd3
+F | 3.c3 4.f4 5.e5 | e4 =g6 d4 =Bg7 c3 =d6 f4 =Nf6 e5
+F | 2.Nc3 3.Nf3 | e4 =g6 Nc3 =Bg7 Nf3
+F | 2.Nc3 3.Bc4 | e4 =g6 Nc3 =Bg7 Bc4
+F | 2.d3 | e4 =g6 d3 =Bg7
+F | 1.d4: 2.c4 4.e4 5.Nge2 | d4 =g6 c4 =Bg7 Nc3 =d6 e4 =e5 Nge2
+F | 1.d4: 2.c4 4.e4 5.d5 | d4 =g6 c4 =Bg7 Nc3 =d6 e4 =e5 d5
+F | 1.d4: 2.c4 4.e4 5.dxe5 | d4 =g6 c4 =Bg7 Nc3 =d6 e4 =e5 dxe5
+F | 1.d4: 2.Nf3 3.Bf4 5.Nbd2 | d4 =g6 Nf3 =Bg7 Bf4 =d6 e3 =Nd7 Nbd2
+F | 1.d4: 2.Nf3 3.Bf4 5.Be2 | d4 =g6 Nf3 =Bg7 Bf4 =d6 e3 =Nd7 Be2
+F | 1.d4: 2.Nf3 3.Bf4 5.c3 | d4 =g6 Nf3 =Bg7 Bf4 =d6 e3 =Nd7 c3
+F | 1.d4: 2.Bf4 4.Nf3 | d4 =g6 Bf4 =Bg7 e3 =d6 Nf3
+F | 1.d4: 2.g3 | d4 =g6 g3 =Bg7 Bg2

@@ -1,0 +1,189 @@
+E | Classical: 4.Nf3 | e4 {White takes the center.} g6 {The Modern Defense. Let White build a center, then attack it.} d4 Bg7 {The bishop on the long diagonal is the heart of this opening. It pressures d4 and later e5.} Nc3 d6 {Control e5 and keep every option: ...a6 and ...b5, ...c5, or ...e5.} Nf3 {The calm classical setup.} a6 {Prepare ...b5 to gain queenside space and put the bishop on b7.} Be2 b5 {Grab space. Next ...Bb7 doubles the pressure on e4 and d4.} O-O Bb7 e5 Nc6 Ne4 Nxe5 dxe5 Bxe4 a4 dxe5 axb5 axb5
+
+E | Classical: 4.Be3 | e4 g6 d4 Bg7 Nc3 d6 Be3 {White heads for Qd2 and a kingside attack.} a6 {Start the queenside play straight away.} Qd2 Nd7 {Keep the knight flexible: it supports ...b5, ...c5 or ...e5.} O-O-O b5 h4 h5 Nh3 Nb6 Bd3 Nf6 f3 Bxh3 Rxh3 c6
+
+E | Austrian: 4.f4 | e4 g6 d4 Bg7 Nc3 d6 f4 {The Austrian setup: a huge center, but it can become a target.} a6 {Get ready for ...b5 and pressure on e4.} Nf3 b5 {Space and a target: e4.} e5 Nh6 Bd3 Bb7 Be4 Qc8 Qe2 Nd7 O-O O-O a4 bxa4
+
+E | 4.Bc4 | e4 g6 d4 Bg7 Nc3 d6 Bc4 {The bishop eyes f7.} Nf6 Nf3 O-O Bb3 Bg4 Be3 Nc6 h3 Bxf3 Qxf3 e5 dxe5 dxe5 Nd5 Nxd5
+
+E | 4.Bg5 | e4 g6 d4 Bg7 Nc3 d6 Bg5 {A sharp idea: White wants Qd2 and Bh6.} a6 Nf3 b5 Bd3 Bg4 Be3 Nc6 a4 Bxf3 gxf3 Nxd4 axb5 Nxb5 Nd5 Kf8
+
+E | 3.Nf3 | e4 g6 d4 Bg7 Nf3 d6 {Same setup.} Bc4 Nf6 Qe2 O-O e5 dxe5 dxe5 Nd5 h3 Nb6 Bb3 c5 Na3 a5 e6 f5
+
+E | 3.c3 | e4 g6 d4 Bg7 c3 {White props up d4.} d6 f4 Nf6 Bd3 O-O Nf3 c5 e5 Nh5 O-O cxd4 cxd4 Nc6 Nc3 dxe5 dxe5 Bh6
+
+E | 3.c4 | e4 g6 d4 Bg7 c4 {A big center with c4. Strike back in the middle.} d6 Nc3 e5 {Hit d4 straight away. Use the moment before White castles.} Nf3 exd4 Nxd4 Nc6 Be3 Nge7 h4 f5 h5 fxe4 Nxe4 Nf5 Bg5 Qd7
+
+E | 3.f4 | e4 g6 d4 Bg7 f4 d6 Nf3 c5 d5 Nf6 Nc3 O-O Bd3 c4 Bxc4 b5 Bd3 b4 Ne2 Qb6 Ng3 Na6
+
+E | 3.Be3 | e4 g6 d4 Bg7 Be3 d6 c3 Nf6 Bd3 O-O Nf3 e5 Nbd2 Nc6 h3 d5 Nxe5 Nxe5 dxe5 Nxe4 Nf3 Bf5
+
+E | 3.Bc4 | e4 g6 d4 Bg7 Bc4 {Watch out: Qf3 can hit f7.} d6 Qf3 e6 {Block the f7 attack with a pawn. Calm and solid.} Ne2 Nc6 Be3 Nf6 Nbc3 e5 h3 exd4 Nxd4 Ne5 Qe2 Nxc4 Qxc4 O-O
+
+E | 2.Nc3 | e4 g6 Nc3 Bg7 f4 {White goes for a quick f4.} c5 Nf3 Nc6 a4 b6 g3 d6 Bg2 e6 O-O Nge7 Qe2 O-O d3 Qd7 Nd1 f5
+
+E | 2.Nf3 | e4 g6 Nf3 Bg7 c3 d6 d4 a5 Bd3 Nd7 h3 e5 O-O Ngf6 Be3 O-O Nbd2 b6 a4 Bb7 Bg5 Re8
+
+E | 2.f4 | e4 g6 f4 Bg7 {Stockfish slightly prefers 2...d5 here, but ...Bg7 keeps you in your own system and is perfectly playable.} Nf3 d6 d4 c5 d5 Nf6 Nc3 O-O Bd3 c4 Bxc4 b5 Bd3 b4 Ne2 Qb6 Ng3 Na6
+
+E | 1.d4: 2.c4 | d4 g6 {The Modern against 1.d4.} c4 Bg7 Nc3 d6 e4 {White builds the big center.} e5 Nf3 exd4 Nxd4 Nc6 Be3 Nge7 h4 f5 h5 fxe4 Nxe4 Nf5 Bg5 Qd7
+
+E | 1.d4: 2.Nf3 3.Bf4 | d4 g6 Nf3 Bg7 Bf4 d6 e3 Nd7 {Prepare ...e5 to blunt the f4 bishop.} h3 b6 Bc4 Bb7 O-O Ngf6 Bh2 O-O c3 a6 a4 Qe8 Be2 e5
+
+E | 1.d4: 2.Nf3 3.g3 | d4 g6 Nf3 Bg7 g3 d6 Bg2 Nf6 O-O O-O c4 c5 d5 b5 cxb5 a6 Nc3 axb5 Nxb5 Nbd7 a4 Ba6
+
+E | 1.d4: 2.Bf4 | d4 g6 Bf4 Bg7 e3 d6 h3 c5 Nf3 Qb6 Nc3 Nf6 Rb1 Qa5 Qd2 a6 Be2 b5 dxc5 b4 Nd5 Qxc5
+
+E | 1.d4: 2.Nf3 3.c4 | d4 g6 Nf3 Bg7 c4 d6 Nc3 Nf6 h3 O-O e4 e5 d5 Nh5 g3 Na6 Be3 f5 exf5 gxf5 Qd2 f4
+
+E | 1.d4: 2.Bg5 | d4 g6 Bg5 Bg7 c3 c5 e3 Nf6 Nf3 O-O h3 Qb6 Qb3 d6 Nbd2 h6 Bh4 cxd4 Qxb6 axb6 Nxd4 Bd7
+
+E | 2.c4 | e4 g6 c4 Bg7 d4 d6 Nc3 e5 Nf3 exd4 Nxd4 Nc6 Be3 Nge7 h4 f5 h5 fxe4 Nxe4 Nf5 Bg5 Qd7
+
+E | Classical: 4.Nf3 5.Bd3 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 Bd3 Bg4 Be3 Nc6 Ne2 e5 d5 Nce7 Nd2 Bd7 f3 f5 c4 Nf6
+
+E | Classical: 4.Be3 5.f3 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 f3 Nf6 Qd2 Nbd7 h4 b5 g4 h6 O-O-O Nb6 Nh3 h5 Qf2 hxg4
+
+E | 3.c4 5.Nge2 | e4 g6 d4 Bg7 c4 d6 Nc3 e5 Nge2 Nc6 d5 Nce7 Ng3 f5 exf5 Nxf5 Nxf5 gxf5 Qh5+ Ke7 c5 Bd7
+
+E | 3.c4 5.d5 | e4 g6 d4 Bg7 c4 d6 Nc3 e5 d5 a5 Bd3 Na6 h4 Nf6 Bg5 h6 Be3 Ng4 Bc1 f5 f3 Nf6
+
+A | Classical: 4.Nf3 5.a4 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 a4 Nf6 h3 Nc6 Be2 O-O Be3 Re8 d5 Nb4 a5 e6 Ra4 c5
+
+A | Classical: 4.Nf3 5.h3 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 h3 Nf6 Be3 O-O e5 Nfd7 e6 fxe6 h4 Qe8 h5 gxh5 Ng5 Nf6
+
+A | Classical: 4.Nf3 5.Be3 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 Be3 Nd7 a4 e6 Qd2 b6 h4 h6 O-O-O Ne7 d5 e5 g4 b5
+
+A | Classical: 4.Nf3 5.Bc4 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 Bc4 b5 Bb3 e6 O-O c5 dxc5 dxc5 Qxd8+ Kxd8 a4 b4 Nb1 Nd7
+
+A | Classical: 4.Be3 5.Nf3 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Nf3 Nd7 a4 e6 Qd2 b6 h4 h6 O-O-O Ne7 d5 e5 g4 b5
+
+A | Classical: 4.Be3 5.a4 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 a4 Nf6 Be2 Nc6 Nf3 O-O h3 Re8 e5 dxe5 dxe5 Nd7 e6 Nde5
+
+A | Classical: 4.Be3 5.h4 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 h4 h5 Qd2 Nf6 Nh3 Bxh3 gxh3 e6 Bg5 Qd7 O-O-O Nh7 Be3 Nf6
+
+A | Austrian: 5.Bd3 | e4 g6 d4 Bg7 Nc3 d6 f4 a6 Bd3 Bxd4 Nf3 Bg4 Bc4 Bxc3+ bxc3 e6 Rb1 Nc6 Rxb7 Na5 Rb4 c5
+
+A | Austrian: 5.a4 | e4 g6 d4 Bg7 Nc3 d6 f4 a6 a4 Nc6 Be3 Nf6 Nf3 Nb4 a5 b6 axb6 O-O e5 Nfd5 Nxd5 Nxd5
+
+A | 4.g3 | e4 g6 d4 Bg7 Nc3 d6 g3 Nf6 Bg2 O-O Nge2 e5 O-O Re8 a4 exd4 Nxd4 Nc6 Nde2 Rb8 Be3 a6
+
+A | 4.h4 | e4 g6 d4 Bg7 Nc3 d6 h4 Nf6 f3 O-O Be3 e5 dxe5 dxe5 g4 Be6 h5 Qe7 Qe2 Nc6 O-O-O Nd4
+
+A | 4.Nge2 | e4 g6 d4 Bg7 Nc3 d6 Nge2 Nd7 Be3 a6 g4 c5 Ng3 b5 h4 b4 Nce2 cxd4 Nxd4 Ne5 f3 d5
+
+A | 4.Be2 | e4 g6 d4 Bg7 Nc3 d6 Be2 Nf6 h4 h5 Nf3 O-O Ng5 Nc6 f3 Bd7 Be3 e5 dxe5 Nxe5 O-O Qe7
+
+A | 3.Nf3 4.Be2 | e4 g6 d4 Bg7 Nf3 d6 Be2 Nf6 Nc3 O-O Be3 e5 Qd2 exd4 Nxd4 Re8 f3 Nc6 O-O-O d5 Bg5 dxe4
+
+A | 3.Nf3 4.c3 | e4 g6 d4 Bg7 Nf3 d6 c3 a5 Bd3 Nd7 h3 e5 O-O Ngf6 Be3 O-O Nbd2 b6 a4 Bb7 Bg5 Re8
+
+A | 3.Nf3 4.h3 | e4 g6 d4 Bg7 Nf3 d6 h3 Nf6 Nc3 O-O Be3 d5 exd5 Nxd5 Nxd5 Qxd5 Be2 c5 c3 cxd4 Nxd4 Nc6
+
+A | 3.c3 4.Nf3 | e4 g6 d4 Bg7 c3 d6 Nf3 a5 Bd3 Nd7 h3 e5 O-O Ngf6 Be3 O-O Nbd2 b6 a4 Bb7 Bg5 Re8
+
+A | 3.c3 4.Be3 | e4 g6 d4 Bg7 c3 d6 Be3 Nf6 Bd3 O-O Nf3 e5 Nbd2 Nc6 h3 d5 Nxe5 Nxe5 dxe5 Nxe4 Nf3 Bf5
+
+A | 3.f4 4.c3 | e4 g6 d4 Bg7 f4 d6 c3 Nf6 Bd3 O-O Nf3 c5 e5 Nh5 O-O cxd4 cxd4 Nc6 Nc3 dxe5 dxe5 Bh6
+
+A | 3.Be3 4.Qd2 | e4 g6 d4 Bg7 Be3 d6 Qd2 c5 Ne2 Nf6 f3 O-O Nbc3 Qa5 a3 Nc6 d5 Ne5 Ng3 h5 Bg5 b5
+
+A | 3.Bc4 4.Nf3 | e4 g6 d4 Bg7 Bc4 d6 Nf3 Nf6 Qe2 O-O e5 dxe5 dxe5 Nd5 h3 Nb6 Bb3 c5 Na3 a5 e6 f5
+
+A | 3.h4 | e4 g6 d4 Bg7 h4 d5 e5 c5 Nc3 Nc6 Bb5 h5 Bf4 Bd7 Bxc6 bxc6 Qd2 cxd4 Na4 e6 Qxd4 Ne7
+
+A | 2.h4 | e4 g6 h4 {The aggressive h-pawn push.} c5 h5 Nc6 hxg6 fxg6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4 Qd6 d3 Bg7 c3 a5
+
+A | 2.Bc4 | e4 g6 Bc4 Bg7 Qf3 e6 Ne2 c5 h4 Nc6 d3 b5 Bb3 Ne5 Qg3 c4 dxc4 bxc4 Ba4 Qa5+ Nbc3 Nf6
+
+A | 2.Nc3 3.d4 | e4 g6 Nc3 Bg7 d4 d6 f4 a6 Nf3 b5 e5 Nh6 Bd3 Bb7 Be4 Qc8 Qe2 Nd7 O-O O-O a4 bxa4
+
+A | 1.d4: 2.c4 4.Nf3 | d4 g6 c4 Bg7 Nc3 d6 Nf3 Nf6 h3 O-O e4 e5 d5 Nh5 g3 Na6 Be3 f5 exf5 gxf5 Qd2 f4
+
+A | 1.d4: 2.c4 3.Nf3 | d4 g6 c4 Bg7 Nf3 d6 Nc3 Nf6 h3 O-O e4 e5 d5 Nh5 g3 Na6 Be3 f5 exf5 gxf5 Qd2 f4
+
+A | 1.d4: 2.c4 4.g3 | d4 g6 c4 Bg7 Nc3 d6 g3 Nf6 Bg2 O-O Nf3 Nc6 O-O e5 d5 Nb8 e4 a5 b3 Nbd7 Rb1 Nc5
+
+A | 1.d4: 2.Nf3 3.c3 | d4 g6 Nf3 Bg7 c3 d6 e4 a5 Bd3 Nd7 h3 e5 O-O Ngf6 Be3 O-O Nbd2 b6 a4 Bb7 Bg5 Re8
+
+A | 1.d4: 2.Nf3 3.Bg5 | d4 g6 Nf3 Bg7 Bg5 h6 Bf4 c5 e3 Nf6 Nc3 Qb6 Be2 O-O O-O d6 Rb1 Nbd7 a4 cxd4 exd4 a6
+
+A | 1.d4: 2.Nf3 3.e3 | d4 g6 Nf3 Bg7 e3 d6 c4 Nf6 Nc3 Nbd7 e4 O-O Be3 e5 d5 Ng4 Bg5 f6 Bh4 g5 h3 Nh6
+
+A | 1.d4: 2.e3 | d4 g6 e3 Bg7 c4 Nf6 Nf3 O-O Be2 Na6 O-O d6 Nc3 Bf5 a3 e5 b4 exd4 Nxd4 Ne4 Nxe4 Bxe4
+
+F | 1.c4 | c4 g6 Nc3 Bg7 g3 c5 Bg2 Nc6 e3 e6 Nge2 Nge7 O-O O-O d4 cxd4 exd4 d5 cxd5 Nxd5 Nxd5 exd5
+
+F | 1.c4 2.d4 | c4 g6 d4 Bg7 e4 d6 Nc3 e5 Nf3 exd4 Nxd4 Nc6 Be3 Nge7 h4 f5 h5 fxe4 Nxe4 Nf5 Bg5 Qd7
+
+F | 1.Nf3 | Nf3 g6 g3 Bg7 Bg2 c5 c3 e5 c4 Nc6 O-O d6 d3 Nge7 Nc3 h6 a3 O-O Nd2 Rb8 Rb1 a5
+
+F | 1.Nf3 2.c4 | Nf3 g6 c4 Bg7 Nc3 c5 g3 Nc6 Bg2 d6 O-O Bf5 h3 Rb8 d3 Bd7 e3 Nh6 Qd2 O-O b3 a6
+
+F | 1.Nf3 2.e4 | Nf3 g6 e4 Bg7 d4 d6 Nc3 a6 Be3 Nd7 a4 e6 Qd2 b6 h4 h6 O-O-O Ne7 d5 e5 g4 b5
+
+F | Classical: 4.Nf3 5.Be2 6.O-O Bb7 7.Re1 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 Be2 b5 O-O Bb7 Re1 Nd7 a4 b4 Na2 Ngf6 Nxb4 a5 e5 axb4
+
+F | Classical: 4.Nf3 5.Be2 6.a4 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 Be2 b5 a4 b4 Nd5 Bb7 Nxb4 Bxe4 a5 e6 c3 Ne7 h4 h6
+
+F | Classical: 4.Nf3 5.Be2 6.e5 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 Be2 b5 e5 e6 O-O Ne7 a4 b4 Ne4 Bb7 Nf6+ Bxf6 exf6 Nd5
+
+F | Classical: 4.Nf3 5.Be2 6.Be3 | e4 g6 d4 Bg7 Nc3 d6 Nf3 a6 Be2 b5 Be3 Bb7 h4 h6 a3 Nd7 Qd2 Ngf6 e5 dxe5 dxe5 Ng4
+
+F | Classical: 4.Be3 5.Qd2 6.f3 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 Nd7 f3 Ngf6 a4 O-O Nge2 h5 Bh6 Rb8 Bxg7 Kxg7 O-O-O e5
+
+F | Classical: 4.Be3 5.Qd2 6.Nf3 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 Nd7 Nf3 b5 O-O-O Bb7 h4 Ngf6 e5 Ng4 e6 fxe6 Ng5 Nf8
+
+F | Classical: 4.Be3 5.Qd2 6.a4 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 Nd7 a4 c5 Nge2 Qa5 f3 Ngf6 g4 h6 Ra3 cxd4 Nxd4 Ne5
+
+F | Classical: 4.Be3 5.Qd2 6.h4 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 Nd7 h4 h5 Nh3 b5 O-O-O Nb6 Bd3 Nf6 f3 Bxh3 Rxh3 c6
+
+F | Austrian: 5.Nf3 6.Bd3 | e4 g6 d4 Bg7 Nc3 d6 f4 a6 Nf3 b5 Bd3 Nd7 a4 b4 Ne2 c5 c3 a5 O-O Qb6 Be3 Ba6
+
+F | Austrian: 5.Nf3 6.Be2 | e4 g6 d4 Bg7 Nc3 d6 f4 a6 Nf3 b5 Be2 Bb7 Qd3 Nd7 a4 b4 Nd1 c5 d5 Ngf6 Ne3 O-O
+
+F | Austrian: 5.Nf3 6.a4 | e4 g6 d4 Bg7 Nc3 d6 f4 a6 Nf3 b5 a4 b4 Nd5 Nf6 Nxf6+ exf6 Bd3 O-O O-O Re8 f5 c5
+
+F | Austrian: 5.Be3 | e4 g6 d4 Bg7 Nc3 d6 f4 a6 Be3 b5 Bd3 Nd7 e5 Bb7 Nf3 Nh6 Qe2 c5 dxc5 dxe5 O-O-O Qc7
+
+F | 3.c4 5.dxe5 | e4 g6 d4 Bg7 c4 d6 Nc3 e5 dxe5 dxe5 Qxd8+ Kxd8 f4 Be6 fxe5 Nd7 Nf3 Ne7 Nd5 Nc6 Bg5+ Kc8
+
+F | 3.c4 5.Be3 | e4 g6 d4 Bg7 c4 d6 Nc3 e5 Be3 exd4 Bxd4 Nf6 h3 O-O Bd3 Nc6 Be3 Nd7 Nge2 Nde5 f4 Nxd3+
+
+F | 3.c4 4.Nf3 | e4 g6 d4 Bg7 c4 d6 Nf3 Bg4 Nc3 Nc6 Be3 e5 dxe5 dxe5 Qxd8+ Rxd8 Nd5 Rc8 O-O-O Nf6 h3 Be6
+
+F | 3.c4 4.Be3 | e4 g6 d4 Bg7 c4 d6 Be3 c5 Ne2 Nc6 Nbc3 Qb6 Na4 Qa6 dxc5 dxc5 Nxc5 Qa5+ Qd2 Qxd2+ Bxd2 Bxb2
+
+F | 4.Bc4 5.Qe2 | e4 g6 d4 Bg7 Nc3 d6 Bc4 Nf6 Qe2 Nc6 e5 Nxd4 exf6 Nxe2 fxg7 Rg8 Ngxe2 Rxg7 Bh6 Rg8 O-O-O c6
+
+F | 4.Bg5 5.Qd2 | e4 g6 d4 Bg7 Nc3 d6 Bg5 a6 Qd2 b5 O-O-O Bb7 f4 Nd7 Nf3 b4 Nd5 Bxd5 exd5 Ngf6 Bc4 Nb6
+
+F | 4.f3 | e4 g6 d4 Bg7 Nc3 d6 f3 a6 h4 h5 Be3 b5 Qd2 Bb7 O-O-O Nd7 Nh3 Rc8 Ng5 c5 dxc5 Nxc5
+
+F | 4.Bd3 | e4 g6 d4 Bg7 Nc3 d6 Bd3 Nc6 Nge2 Nf6 f3 e5 d5 Ne7 Bg5 h6 Be3 c6 dxc6 bxc6 Qd2 d5
+
+F | 3.Nf3 4.Bd3 | e4 g6 d4 Bg7 Nf3 d6 Bd3 Nf6 O-O Nc6 h3 O-O c3 e5 Re1 a5 a4 Re8 Bc2 h6 d5 Ne7
+
+F | 3.c3 4.f4 5.e5 | e4 g6 d4 Bg7 c3 d6 f4 Nf6 e5 dxe5 fxe5 Nd5 c4 Nb6 c5 Nd5 Nf3 Nc6 Bc4 Bg4 Nc3 e6
+
+F | 2.Nc3 3.Nf3 | e4 g6 Nc3 Bg7 Nf3 c5 d4 cxd4 Nxd4 Nc6 Be3 Nf6 Bc4 d6 f3 O-O Qd2 Nxd4 Bxd4 Be6 Bxe6 fxe6
+
+F | 2.Nc3 3.Bc4 | e4 g6 Nc3 Bg7 Bc4 c5 h4 h5 Qf3 Nh6 d4 O-O Qg3 d5 Nxd5 Nc6 dxc5 e6 Ne3 Qa5+ Bd2 Qxc5
+
+F | 2.d3 | e4 g6 d3 Bg7 d4 d6 Nc3 Nf6 Be3 O-O f3 e5 dxe5 dxe5 Qxd8 Rxd8 Bc4 Nc6 Nge2 b6 Rd1 Rxd1+
+
+F | 1.d4: 2.c4 4.e4 5.Nge2 | d4 g6 c4 Bg7 Nc3 d6 e4 e5 Nge2 Nc6 d5 Nce7 Ng3 f5 exf5 Nxf5 Nxf5 gxf5 Qh5+ Ke7 c5 Bd7
+
+F | 1.d4: 2.c4 4.e4 5.d5 | d4 g6 c4 Bg7 Nc3 d6 e4 e5 d5 a5 Bd3 Na6 h4 Nf6 Bg5 h6 Be3 Ng4 Bc1 f5 f3 Nf6
+
+F | 1.d4: 2.c4 4.e4 5.dxe5 | d4 g6 c4 Bg7 Nc3 d6 e4 e5 dxe5 dxe5 Qxd8+ Kxd8 f4 Be6 fxe5 Nd7 Nf3 Ne7 Nd5 Nc6 Bg5+ Kc8
+
+F | 1.d4: 2.Nf3 3.Bf4 5.Nbd2 | d4 g6 Nf3 Bg7 Bf4 d6 e3 Nd7 Nbd2 e5 dxe5 dxe5 Bg3 Qe7 a4 Nh6 e4 f6 a5 Nf7 c3 O-O
+
+F | 1.d4: 2.Nf3 3.Bf4 5.Be2 | d4 g6 Nf3 Bg7 Bf4 d6 e3 Nd7 Be2 e5 Bg3 Ne7 h3 O-O dxe5 Nf5 Bh2 dxe5 O-O e4 Nd4 Nxd4
+
+F | 1.d4: 2.Nf3 3.Bf4 5.c3 | d4 g6 Nf3 Bg7 Bf4 d6 e3 Nd7 c3 e5 Bg3 Nh6 e4 O-O dxe5 dxe5 Bc4 Kh8 O-O f5 exf5 gxf5
+
+F | 1.d4: 2.Bf4 4.Nf3 | d4 g6 Bf4 Bg7 e3 d6 Nf3 Nd7 a4 Ngf6 h3 b6 Bc4 Bb7 Nc3 O-O O-O a6 Re1 c6 Bf1 b5
+
+F | 1.d4: 2.g3 | d4 g6 g3 Bg7 Bg2 d5 Nf3 Nf6 c4 dxc4 Na3 O-O O-O c5 dxc5 c3 Nb5 Na6 Nxc3 Nxc5 Be3 Nfe4

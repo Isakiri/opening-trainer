@@ -1,0 +1,93 @@
+# Italian Game for White. TIER | name | moves {notes}. E = Essentials, A = Advanced, F = Full Mastery.
+E | Giuoco Pianissimo: main line 5...d6 | e4 {Grab the center and open lines for your queen and light-squared bishop.} e5 {Black claims the center too.} Nf3 {Develop with a threat: the knight attacks e5.} Nc6 {The most common reply, defending e5.} Bc4 {The Italian bishop eyes f7, the weakest square in Black's camp because only the king guards it.} Bc5 {The Giuoco Piano. Black mirrors you and eyes your f2.} c3 {Prepare d4 and give your bishop a retreat square on c2 later.} Nf6 {Black develops and hits e4.} d3 {Protect e4 calmly. This slow build-up is how top players handle the Italian today.} d6 {Black guards e5 and opens the c8 bishop.} O-O {King safety first. The rook can come to e1 next.} O-O Re1 {Guard e4 and free f1 for the knight trip Nb1-d2-f1-g3.} a6 {Black prepares ...Ba7 so the bishop can't be hit by d4 and b4.} Bb3 {Step back before ...b5 can hit the bishop. It still aims at f7.} Ba7 h3 {Take g4 away from Black's bishop and knight.} h6 Nbd2 {Start the knight trip toward g3.} Re8 Nf1 {Halfway there. The c1 bishop is now free too.}
+E | Giuoco Pianissimo: 5...a6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 a6 {Black makes room for ...Ba7 straight away.} O-O {Castle first, then decide where the bishop goes.} d6 a4 {Gain queenside space so ...b5 never comes with tempo.} Ba7 Re1 O-O h3 {Take g4 away from Black's pieces.} h6 Nbd2 Re8 b4 {Grab more queenside space. The a7 bishop bites on a solid wall.}
+E | Giuoco Pianissimo: 5...d5 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d5 {Black strikes at the center right away.} exd5 {Take it. Black has to recapture with the knight.} Nxd5 {Now the knight on d5 and the pawn on e5 are both a little loose.}
+E | Giuoco Pianissimo: 5...O-O | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 O-O {Black castles first.} O-O d6 Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8 Nf1 {Same structure, same plan.}
+E | Giuoco Piano: 4...d6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 {Black skips ...Nf6 for now.} d3 {Same calm setup. Black's choices usually transpose.} Nf6 O-O O-O Re1 a6 Bb3
+E | Two Knights: 4.d3 Be7 | e4 e5 Nf3 Nc6 Bc4 Nf6 {The Two Knights Defense: Black hits e4 instead of copying you.} d3 {Protect e4 calmly. This avoids the wild Fried Liver theory.} Be7 {A solid setup.} O-O {Castle. Next comes Re1 and c3.} O-O Re1 {Guard e4 and free f1 for the knight.} d6 c3 {Give your bishop the c2 retreat and prepare d4.}
+E | Two Knights: 4.d3 Bc5 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 {Black puts the bishop on c5 after all.} c3 {Now it's a Giuoco Pianissimo with the same plan.}
+E | Trap: Blackburne Shilling 3...Nd4 | e4 e5 Nf3 Nc6 Bc4 Nd4 {A trap! Do NOT take e5: Nxe5? Qg5 hits your knight and g2.} Nxd4 {Just trade knights. Safe and good.} exd4 O-O {Castle. The d4 pawn is weak.} Bc5 {Natural looking, but it walks into a tactic.} Bxf7+ {Bishop sac on f7! After ...Kxf7, Qh5+ checks the king and hits c5 at the same time.} Kxf7 Qh5+ g6 Qxc5 {You win the bishop back with an extra pawn, and Black can no longer castle.}
+E | Blackburne Shilling: 5...Nf6 | e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O Nf6 {The better reply: develop and hit e4.}
+E | Philidor 2...d6 | e4 e5 Nf3 d6 {The Philidor Defense: solid but passive.} d4 {Hit the center while Black's pieces sit at home.} exd4 Nxd4 {Recapture. Your e4 pawn gives you more space.} Nf6 Nc3 {Develop and defend e4.} Be7
+E | Philidor: 3...Nf6 | e4 e5 Nf3 d6 d4 Nf6 {Black attacks e4 and keeps options.} dxe5 {Take on e5 to open the position.} Nxe4 Qd5 {Attack the knight and hit f7 at the same time.}
+E | Philidor: 3...Nd7 | e4 e5 Nf3 d6 d4 Nd7 {Hanham setup: Black holds e5 with pieces.} Bc4 {Aim at f7 right away.} c6
+E | Petrov 2...Nf6: main line | e4 e5 Nf3 Nf6 {Petrov Defense: Black counterattacks e4.} Nxe5 {Take e5. It's safe.} d6 {Correct: first kick your knight.} Nf3 {Retreat. Black will take back on e4.} Nxe4 d4 {Take the center.} d5 Bd3 {Develop with tempo on the e4 knight.}
+E | Trap: Petrov 3...Nxe4? | e4 e5 Nf3 Nf6 Nxe5 Nxe4 {Copying you is a mistake here.} Qe2 {Attack the knight. If it moves away, Nc6+ is a discovered check that wins the queen.} Qe7 Qxe4 {Take it. Your knight on e5 is protected by the queen.} d6 d4 {Defend the pinned knight.}
+E | Stafford Gambit 3...Nc6 | e4 e5 Nf3 Nf6 Nxe5 Nc6 {The Stafford Gambit: full of traps.} Nxc6 {Take the knight. You're a pawn up.} dxc6 d3 {Solid. Keep e4 defended and stay away from ...Bc5 tricks on f2.} Bc5 Be2 {Cover g4 and get ready to castle.}
+E | Hungarian Defense 3...Be7 | e4 e5 Nf3 Nc6 Bc4 Be7 {Hungarian Defense: very solid, a bit passive.} d4 {Take the center while Black is passive.} d6
+E | Two Knights: 4.d3 h6 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 {Black stops Ng5 and Bg5.}
+E | Two Knights: 4.d3 d6 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d6 {Solid: Black supports e5 with a pawn.}
+E | Giuoco Piano: 4...Qe7 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 {Black defends e5 with the queen before ...Nf6.}
+E | Paris Defense 3...d6 | e4 e5 Nf3 Nc6 Bc4 d6 {A passive setup.}
+E | Damiano 2...f6? | e4 e5 Nf3 f6 {A weak move. It takes f6 from the knight and weakens the king.} Nxe5 {Sacrifice! The knight is poisoned.} Qe7 {Best. If ...fxe5, Qh5+ wins.}
+E | Damiano: 3...fxe5? | e4 e5 Nf3 f6 Nxe5 fxe5 {Taking loses quickly.} Qh5+ {Check!} Ke7 Qxe5+ Kf7 Bc4+ {Bring the bishop in with check.}
+E | Latvian Gambit 2...f5 | e4 e5 Nf3 f5 {The Latvian Gambit: very risky for Black.} Nxe5 {Take the center pawn.} Qf6
+E | Elephant Gambit 2...d5 | e4 e5 Nf3 d5 {The Elephant Gambit.} exd5 {Take the pawn.}
+E | Giuoco Pianissimo: 5...Bb6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 Bb6 {Black backs off early to avoid d4 with tempo.}
+A | Pianissimo: 6...a6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a6 {Black delays castling.}
+A | Pianissimo: 6...h6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O h6 {Stops Bg5 and Ng5.}
+A | Pianissimo: 6...Bg4 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O Bg4 {The pin. Watch out for ...Nh5 and ...Qf6 ideas.}
+A | Pianissimo: 6...Bb6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O Bb6
+A | Pianissimo: 6...a5 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a5 {Black keeps the c5 bishop safe from b4.}
+A | Pianissimo: 7...a5 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a5
+A | Pianissimo: 7...Ng4?! | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 Ng4 {Black hits f2 with three pieces. Keep calm.}
+A | Pianissimo: 7...Kh8 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 Kh8 {Black prepares ...Ng8 and ...f5.}
+A | Pianissimo: 7...Bg4 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 Bg4
+A | Pianissimo: 7...h6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 h6
+A | Pianissimo: 5...d5 7.Qb3 Na5 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d5 exd5 Nxd5 Qb3 Na5 {Black hits the queen and the bishop.}
+A | Pianissimo: 5...d5 7.Qb3 Nb6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d5 exd5 Nxd5 Qb3 Nb6
+A | Pianissimo: 5...Qe7 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 Qe7 {Black supports e5 with the queen.}
+A | Pianissimo: 5...h6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 h6
+A | Pianissimo: 5...a5 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 a5
+A | Two Knights: 4.d3 Be7 6...d5 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O d5 {Black breaks in the center.}
+A | Two Knights: 4.d3 d5 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d5 {An early break that loosens e5.}
+A | Two Knights: 4.d3 Na5 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Na5 {Black chases the bishop at once.}
+A | Philidor: 4...g6 | e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 {Black fianchettoes.}
+A | Philidor: 3...Bg4 | e4 e5 Nf3 d6 d4 Bg4 {Black pins the knight, but this gives up the center.} dxe5 {Open the position.}
+A | Petrov: 5...Nc6 7...Be7 | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7
+A | Petrov: 5...Bd6 | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Bd6
+A | Petrov: 3...d6 4...Nf6 | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Qe7 {Black tries to pin along the e-file.}
+A | Rousseau Gambit 3...f5 | e4 e5 Nf3 Nc6 Bc4 f5 {Black's gambit fights for e4.} d3 {Calm and strong: keep e4 solid and develop.}
+A | 3...g6 | e4 e5 Nf3 Nc6 Bc4 g6 {Black wants to fianchetto.}
+A | Giuoco Piano: 4...Bb6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Bb6
+A | Giuoco Piano: 4...Nge7 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nge7 {An odd setup heading for ...d5.}
+A | Giuoco Piano: 4...f5?! | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 f5 {A wild counter.}
+A | 2...Bc5 | e4 e5 Nf3 Bc5 {Black skips ...Nc6.} Nxe5 {e5 is simply hanging.}
+A | 2...Qe7 | e4 e5 Nf3 Qe7 {The queen blocks the f8 bishop.}
+A | 2...Qf6 | e4 e5 Nf3 Qf6 {The queen comes out too early.}
+F | Pianissimo: 8...Be6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Be6 {Black offers a bishop trade.}
+F | Pianissimo: 8...Ba7 9...Ng4 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 Ne7
+F | Pianissimo: 8...Ba7 h3 Kh8 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 Kh8
+F | Pianissimo: 8...h6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 h6
+F | Pianissimo: 8...Ne7 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ne7
+F | Pianissimo: 8...Ba7 h3 Be6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 Be6
+F | Pianissimo: 10...Be6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Be6
+F | Pianissimo: 10...Nh5 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Nh5 {Black eyes f4.}
+F | Pianissimo: 5...d5 7.Qb3 Be6 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d5 exd5 Nxd5 Qb3 Be6
+F | Pianissimo: 5...d5 7.Qb3 Nce7 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d5 exd5 Nxd5 Qb3 Nce7
+F | Pianissimo: 5...d5 7.Qb3 Nf4 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d5 exd5 Nxd5 Qb3 Nf4
+A | Two Knights: 4.d3 d6 5.Ng5 d5 6...Na5 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d6 Ng5 d5 exd5 Na5
+F | Two Knights: 4.d3 d6 5.Ng5 Be6 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 d6 Ng5 Be6
+F | Pianissimo: 6...Qe7 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O Qe7
+F | Two Knights: 4.d3 Be7 7...a6 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 a6
+F | Two Knights: 4.d3 Be7 7...Nd7 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 Nd7
+F | Two Knights: 4.d3 Be7 7...Kh8 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 Kh8
+F | Two Knights: 4.d3 Be7 5...d6 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O d6
+F | Two Knights: 4.d3 g6 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 g6
+F | Blackburne: 5...Bc5 trick 6...Qf6? | e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O d6
+F | Blackburne: 3...Nd4 4...Qg5?! | e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 Qg5 {Black hits g2 straight away.}
+F | Hungarian: 4...exd4 | e4 e5 Nf3 Nc6 Bc4 Be7 d4 exd4
+F | Paris: 4...Bg4 | e4 e5 Nf3 Nc6 Bc4 d6 c3 Bg4
+F | Rousseau: 4...fxe4 | e4 e5 Nf3 Nc6 Bc4 f5 d3 fxe4
+F | Philidor: 3...exd4 5...Be7 6...O-O | e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O
+F | Philidor: 5...c6 | e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 c6
+F | Petrov: 3...d6 6...Bd6 7...Nc6 | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Bg4
+F | Petrov: 3...Qe7 | e4 e5 Nf3 Nf6 Nxe5 Qe7 {Black tries to win e4 back with the queen.}
+F | Stafford: 5...Bc5 6...h5 | e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5 Be2 h5
+F | Stafford: 5...Bd6 | e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bd6
+F | Latvian: 3...Nc6 | e4 e5 Nf3 f5 Nxe5 Nc6
+F | Elephant: 3...Bd6 | e4 e5 Nf3 d5 exd5 Bd6
+F | Damiano: 3...Qe7 4.Nf3 Qxe4+ | e4 e5 Nf3 f6 Nxe5 Qe7 Nf3 Qxe4+
+F | Two Knights: 4.d3 Be7 6...d5 7...dxe4 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O d5 exd5 Nxd5 Re1 O-O
+F | Giuoco Piano: 4...Qe7 5.b4 Bxb4 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Qe7 b4 Bxb4 {Black grabs the pawn.}
+F | Giuoco Piano: 4...d6 5...Bg4 | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 d6 d3 Bg4

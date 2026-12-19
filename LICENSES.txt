@@ -1,9 +1,10 @@
-Opening Trainer
+Line Lab: chess opening trainer for the Italian Game and the Modern Defense.
 
-Third-party code included:
+Third-party parts:
 - chessground 9.2.1 (lichess.org), GPL-3.0: https://github.com/lichess-org/chessground
 - chess.js 1.4.0, BSD-2-Clause: https://github.com/jhlywa/chess.js
 - Stockfish 19 (stockfish.js lite single-threaded build), GPL-3.0: https://github.com/nmrugg/stockfish.js
-- Piece set cburnett by Colin M.L. Burnett, GPL
+- Piece sets from lichess.org (see pieces/LICENSES-lichess.md):
+  cburnett by Colin M.L. Burnett (GPL-2.0+); Staunty by sadsnake1 (CC BY-NC-SA 4.0); Shahi Ivory Brown by Tamer Karatekin (free for personal and commercial use, no modification).
 
-Because GPL-3.0 code is included, this app as a whole is distributed under GPL-3.0. The source is the files in this folder.
+Because GPL-3.0 code is included, the app as a whole is distributed under GPL-3.0. The source is the files in this folder.

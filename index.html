@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Opening Trainer</title>
-<meta name="claude:search" content="A chess opening trainer for your own repertoire. Learn lines move by move with notes and arrows, review them with spaced repetition, drill streaks, time trials, punish-the-blunder puzzles and Arena games against Stockfish with live move grades. Dark board layout like Chessable or Chessreps.">
-<meta name="description" content="A personal chess opening trainer: learn your repertoire move by move, review it with spaced repetition, practice against varied replies, and play positions out against Stockfish. Works offline.">
-<meta name="theme-color" content="#111317">
+<title>Line Lab · Chess opening trainer</title>
+<meta name="claude:search" content="Line Lab, a chess opening trainer for the Italian Game (White) and the Modern Defense (Black). Learn lines with a coach, choose a training depth (Essentials, Advanced, Full Mastery), then Practice with spaced repetition, Drill, Time trials, Puzzles and Arena games against Stockfish.">
+<meta name="description" content="Learn the Italian Game and the Modern Defense move by move with a coach, then practice, drill, race the clock, solve puzzles and play the engine.">
+<meta name="theme-color" content="#14161b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -14,25 +14,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!--CSS-->
 <link rel="stylesheet" href="vendor/chessground.base.css">
-<link rel="stylesheet" href="vendor/chessground.brown.css">
-<link rel="stylesheet" href="vendor/chessground.cburnett.css">
+<link rel="stylesheet" href="pieces.css">
 <link rel="stylesheet" href="style.css">
 <!--/CSS-->
 </head>
 <body>
-<header class="top">
-  <button class="logo" data-go="home" aria-label="Home"><span class="mark">♞</span><span class="word">Opening Trainer</span></button>
-  <nav class="tabs" aria-label="Main">
-    <button data-go="home">Home</button>
-    <button data-go="review">Review <span class="badge" id="dueBadge" hidden></span></button>
-    <button data-go="explore">Explore</button>
-    <button data-go="stats">Progress</button>
-    <button data-go="settings">Settings</button>
-  </nav>
-</header>
-<main id="main"><p class="loading">Loading…</p></main>
+<div id="app"><p class="loading">Loading…</p></div>
+<div id="layer"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer class="foot">Board: chessground (lichess, GPL-3.0) · Rules: chess.js (BSD-2) · Engine: Stockfish 19 lite (GPL-3.0) · Pieces: cburnett. Progress saves automatically (see Settings).</footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <!--JS-->
 <script src="vendor/chess.global.js"></script>
 <script src="vendor/chessground.global.js"></script>
