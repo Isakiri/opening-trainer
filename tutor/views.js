@@ -59,7 +59,7 @@ VIEWS.home = () => {
   const toReview = Object.values(S.games).filter(g => g.an && g.an.done && !g.reviewed && g.src !== 'spar').sort((a, b) => b.ts - a.ts).slice(0, 3);
   if (toReview.length) side.append(h('div', { class: 'card' }, h('div', { class: 'card-k' }, 'New games to review'), toReview.map(gameRow)));
   side.append(h('div', { class: 'card quicklinks' }, h('div', { class: 'card-k' }, 'Jump in'),
-    h('div', { class: 'qgrid' }, [['Ask the coach', 'coach', '💬'], ['Puzzles', 'puzzles', '🧩'], ['Ghost puzzles', 'ghost', '👻'], ['Tactic or not?', 'ton', '❓'], ['Sparring partner', 'spar', '♟'], ['Openings', null, '📖']].map(([l, v, i]) =>
+    h('div', { class: 'qgrid' }, [['Analysis board', 'coach', '💬'], ['Puzzles', 'puzzles', '🧩'], ['Ghost puzzles', 'ghost', '👻'], ['Tactic or not?', 'ton', '❓'], ['Sparring partner', 'spar', '♟'], ['Openings', null, '📖']].map(([l, v, i]) =>
       v ? h('button', { class: 'ql', onclick: () => go(v) }, h('span', {}, i), l) : h('a', { class: 'ql', href: OPENINGS_URL, target: '_blank', rel: 'noopener' }, h('span', {}, i), l)))));
   grid.append(side);
   main.append(grid);
@@ -76,7 +76,7 @@ function renderSetup(main) {
   const cc = h('input', { placeholder: 'Chess.com username', value: S.profile.chesscom, 'aria-label': 'Chess.com username' });
   const nm = h('input', { placeholder: 'What should the coach call you?', value: S.profile.name, 'aria-label': 'Your name' });
   const mins = h('select', { 'aria-label': 'Minutes per day' }, [10, 15, 20, 30, 45].map(m => h('option', { value: m }, `${m} minutes a day`))); mins.value = S.profile.minutes;
-  const styles = h('div', { class: 'stylepick' }, Object.entries(STYLES).map(([k, s]) => h('button', { class: 'stylebtn' + (SET.style === k ? ' on' : ''), onclick: e => { SET.style = k; saveSet(); styles.querySelectorAll('.stylebtn').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } }, h('b', {}, s.name), h('small', {}, s.who), h('span', {}, s.desc))));
+  const styles = h('div', { class: 'stylepick' }, Object.entries(LEVELS).map(([k, s]) => h('button', { class: 'stylebtn' + (lvl() === k ? ' on' : ''), onclick: e => { SET.level = k; saveSet(); styles.querySelectorAll('.stylebtn').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on'); } }, h('b', {}, s.name), h('span', {}, s.desc))));
   const status = h('p', { class: 'muted small' });
   const go_ = async () => {
     S.profile.lichess = li.value.trim(); S.profile.chesscom = cc.value.trim(); S.profile.name = nm.value.trim(); S.profile.minutes = +mins.value; saveS(true);
@@ -86,12 +86,12 @@ function renderSetup(main) {
     catch (e) { status.textContent = e.message || String(e); }
   };
   main.append(h('div', { class: 'hero' },
-    h('div', { class: 'kicker' }, 'Your personal chess tutor · Stockfish + Claude'),
+    h('div', { class: 'kicker' }, 'Your personal chess tutor · free, runs in your browser'),
     h('h1', { class: 'big' }, 'Let\'s get to know ', h('em', {}, 'your'), ' game.'),
-    h('p', { class: 'lead' }, 'Connect your games and the tutor analyses them, writes your player report, and builds a short daily plan around what will help you most: puzzles from your own mistakes, visualisation, "tactic or not?", and games against a sparring partner at your level. Ask the coach about any move.')),
+    h('p', { class: 'lead' }, 'Connect your games and the tutor analyses them, writes your player report, and builds a short daily plan around what will help you most: puzzles from your own mistakes, visualisation, "tactic or not?", and games against a sparring partner at your level. Ask the coach about any move: every answer comes from Stockfish, with no account and no API key.')),
     h('div', { class: 'card setup' },
       h('div', { class: 'grid2' }, h('label', {}, 'Lichess', li), h('label', {}, 'Chess.com', cc), h('label', {}, 'Your name (optional)', nm), h('label', {}, 'Time per day', mins)),
-      h('div', { class: 'card-k', style: 'margin-top:14px' }, 'How should your coach talk to you?'), styles,
+      h('div', { class: 'card-k', style: 'margin-top:14px' }, 'How much should the coach tell you?'), styles,
       h('div', { class: 'row', style: 'margin-top:14px' }, Btn('Import my last 30 games', go_, 'pri'), Btn('Skip for now', () => { S.profile.skipSetup = true; S.profile.name = nm.value.trim(); saveS(true); go('home'); }, 'ghost')), status));
 }
 async function importAll(max, onStatus) {
@@ -180,54 +180,55 @@ VIEWS.games = () => {
   return () => { AN.onProgress = null; };
 };
 
+/* ================= shared analysis layout: board | engine + moves | coach ================= */
+function anaLayout(main, headKids) {
+  const left = h('div', { class: 'acol abrd' }), mid = h('div', { class: 'acol amid' }), right = h('div', { class: 'acol acoach' });
+  if (headKids) main.append(h('div', { class: 'rhead' }, headKids));
+  main.append(h('div', { class: 'ana' }, left, mid, right));
+  return { left, mid, right };
+}
+function navBar(btns) { return h('div', { class: 'nav' }, btns.map(([t, title, fn, cls]) => h('button', { class: 'btn sm ' + (cls || ''), title, 'aria-label': title, onclick: fn }, t))); }
+
 /* ================= Review ================= */
 VIEWS.review = ({ id }) => {
   const main = $('#main'); const gm = S.games[id];
   if (!gm) { main.append(h('p', {}, 'That game isn\'t here any more. ', h('a', { href: '#games', 'data-go': 'games' }, 'Back to games'))); return; }
-  const { fens, ucis } = gameFens(gm); let ply = fens.length - 1; let retry = null;
-  const left = h('div', { class: 'lcol' }), right = h('div', { class: 'rcol' });
-  main.append(h('div', { class: 'rhead' }, h('button', { class: 'back', onclick: () => go('games') }, '← Games'),
-    h('div', {}, h('h2', {}, `${gm.white}${gm.we ? ' (' + gm.we + ')' : ''} – ${gm.black}${gm.be ? ' (' + gm.be + ')' : ''}`), h('small', { class: 'muted' }, [gm.res, gm.opening, gm.date, gm.tc].filter(Boolean).join(' · '), gm.url ? [' · ', h('a', { href: gm.url, target: '_blank', rel: 'noopener' }, 'original ↗')] : null))),
-    h('div', { class: 'split' }, left, right));
-  const board = Board(left, { orientation: gm.me, onMove: (o, d) => onBoardMove(o, d) });
-  const nav = h('div', { class: 'nav' }, h('button', { class: 'btn sm', title: 'Start', onclick: () => to(0) }, '⏮'), h('button', { class: 'btn sm', title: 'Back (←)', onclick: () => to(ply - 1) }, '◀'), h('button', { class: 'btn sm', title: 'Forward (→)', onclick: () => to(ply + 1) }, '▶'), h('button', { class: 'btn sm', title: 'End', onclick: () => to(fens.length - 1) }, '⏭'), h('button', { class: 'btn sm', title: 'Flip (F)', onclick: () => board.flip() }, '⇅'));
-  const mnav = h('div', { class: 'nav2' });
-  const info = h('div', { class: 'minfo' });
-  const movesEl = h('div', { class: 'movelist' });
-  left.append(nav, mnav, info);
-  const graphHost = h('div'); left.append(graphHost);
+  const { fens, ucis } = gameFens(gm); let ply = fens.length - 1; let retry = null, quizCb = null;
+  const L = anaLayout(main, [h('button', { class: 'back', onclick: () => go('games') }, '← Games'),
+    h('div', {}, h('h2', {}, `${gm.white}${gm.we ? ' (' + gm.we + ')' : ''} – ${gm.black}${gm.be ? ' (' + gm.be + ')' : ''}`), h('small', { class: 'muted' }, [gm.res, gm.opening, gm.date, gm.tc].filter(Boolean).join(' · '), gm.url ? [' · ', h('a', { href: gm.url, target: '_blank', rel: 'noopener' }, 'original ↗')] : null))]);
+  const board = Board(L.left, { orientation: gm.me, onMove: (o, d) => onBoardMove(o, d) });
+  const mnav = h('div', { class: 'nav2' }), info = h('div', { class: 'minfo' }), graphHost = h('div');
+  L.left.append(navBar([['⏮', 'Start', () => to(0)], ['◀', 'Back (←)', () => to(ply - 1)], ['▶', 'Forward (→)', () => to(ply + 1)], ['⏭', 'End', () => to(fens.length - 1)], ['⇅', 'Flip (F)', () => { board.flip(); badge(); }]]), info, mnav, graphHost);
+  const eng = EnginePanel(board);
+  const table = MoveTable({ onPick: p => to(p) });
+  L.mid.append(eng.el, h('div', { class: 'tabsm' }, h('b', {}, 'Moves'), h('span', { class: 'muted small' }, gm.opening || '')), table.el);
   let graph = null;
   const ctx = {
-    where: `reviewing the student's game (${sideName(gm.me)} vs ${oppName(gm)})`,
-    fen: () => retry ? retry.fen : fens[ply], game: () => gm, ply: () => ply,
-    fenAtPly: p => fens[p] || null,
-    lastMove: () => { if (ply < 1) return null; const mi = moveInfo(gm); const x = mi && mi[ply - 1]; return { ply: ply - 1, san: gm.sans[ply - 1], fenBefore: fens[ply - 1], grade: x ? x.grade : null, best: x && x.best, pv: x && x.pv, causes: x && x.causes, reply: x && x.reply }; },
+    where: `reviewing the student's game`, fen: () => retry ? retry.fen : fens[ply], game: () => gm, ply: () => ply, fenAtPly: p => fens[p] || null,
+    lastMove: () => { if (ply < 1) return null; const mi = moveInfo(gm); const x = mi && mi[ply - 1]; return { ply: ply - 1, san: gm.sans[ply - 1], fenBefore: fens[ply - 1], causes: x && x.mine ? x.causes : null }; },
     draw: (a, s) => board.draw(a, s), showLine: (f, l, label) => board.preview(f, l, label, true), preview: (f, l, label, pin) => board.preview(f, l, label, pin), hoverSquare: (s, on) => board.hoverSquare(s, on),
+    pauseEngine: () => eng.pause(), resumeEngine: () => { if (!retry && !quizCb) eng.resume(); },
+    startQuiz: cb => { quizCb = cb; eng.pause(true); const f = fens[ply]; board.clearDraw(); board.badge(null); board.set(f, ply ? [ucis[ply - 1].slice(0, 2), ucis[ply - 1].slice(2, 4)] : null, new Chess(f).turn()); },
+    endQuiz: () => { quizCb = null; to(ply); },
   };
-  const coach = CoachPanel(ctx, { extraQuick: () => { const x = curMistake(); return x ? [['Find a better move', () => startRetry(x)]] : []; } });
-  right.append(coach.el, movesEl);
+  const coach = CoachPanel(ctx, { extraQuick: () => { const x = curMistake(); const q = []; if (x) q.push(['Find a better move', () => startRetry(x), 'pri']); q.push(['Review this game', wrapUp]); return q; } });
+  L.right.append(coach.el);
   function curMistake() { const mi = moveInfo(gm); if (!mi || ply < 1) return null; const x = mi[ply - 1]; return x && x.mine && (x.grade === 'mistake' || x.grade === 'blunder') ? x : null; }
-  function renderMoves() {
-    movesEl.innerHTML = ''; const mi = moveInfo(gm) || [];
-    gm.sans.forEach((s, i) => {
-      if (i % 2 === 0) movesEl.append(h('span', { class: 'n' }, (i / 2 + 1) + '.'));
-      const g = mi[i] ? mi[i].grade : ''; const mark = g === 'blunder' ? '??' : g === 'mistake' ? '?' : g === 'inaccuracy' ? '?!' : '';
-      movesEl.append(h('button', { class: 'mv ' + g + (i + 1 === ply ? ' on' : '') + (mi[i] && mi[i].mine ? ' mine' : ''), onclick: () => to(i + 1) }, s + mark));
-    });
-    const on = movesEl.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
-  }
+  function renderMoves() { const mi = moveInfo(gm) || []; table.render({ sans: gm.sans, cur: ply, grades: gm.sans.map((s, i) => mi[i] ? mi[i].grade : ''), evs: gm.an && gm.an.done ? gm.sans.map((s, i) => gm.an.ev[i + 1]) : [] }); }
+  function badge() { const mi = moveInfo(gm); const x = mi && ply > 0 ? mi[ply - 1] : null; board.badge(x && ['inaccuracy', 'mistake', 'blunder'].includes(x.grade) ? ucis[ply - 1].slice(2, 4) : null, x && x.grade); }
   function to(p) {
-    if (retry) endRetry();
+    if (retry) endRetry(); if (quizCb) { quizCb = null; coach.endQuiz(); }
     ply = clamp(p, 0, fens.length - 1); board.restore(true); board.clearDraw();
     board.set(fens[ply], ply ? [ucis[ply - 1].slice(0, 2), ucis[ply - 1].slice(2, 4)] : null, null);
     const ev = gm.an && gm.an.ev[ply]; board.setEval(ev == null ? null : ev);
     if (graph) graph.set(ply);
-    renderMoves(); renderInfo(); coach.refresh();
+    eng.resume(); eng.set(fens[ply]);
+    renderMoves(); renderInfo(); badge(); coach.refresh();
   }
   function renderInfo() {
     info.innerHTML = ''; mnav.innerHTML = '';
     const mi = moveInfo(gm);
-    if (!mi) { info.append(h('div', { class: 'card slim' }, gm.an && gm.an.prog ? `Analysing… ${Math.round(gm.an.prog * 100)}%` : AN.queue.includes(gm.id) ? 'Queued for analysis…' : Btn('Analyse this game', () => queueAnalysis([gm.id]), 'sm pri'))); return; }
+    if (!mi) { info.append(h('div', { class: 'card slim' }, gm.an && gm.an.prog ? `Analysing the game… ${Math.round(gm.an.prog * 100)}%` : AN.queue.includes(gm.id) ? 'Queued for analysis…' : Btn('Analyse this game', () => queueAnalysis([gm.id]), 'sm pri'))); return; }
     const mine = mi.filter(x => x.mine && (x.grade === 'mistake' || x.grade === 'blunder'));
     const idx = mine.findIndex(x => x.ply + 1 === ply);
     const prevM = mine.filter(x => x.ply + 1 < ply).pop(), nextM = mine.find(x => x.ply + 1 > ply);
@@ -235,15 +236,16 @@ VIEWS.review = ({ id }) => {
     if (ply > 0) {
       const x = mi[ply - 1]; const bestSan = x.best ? uciLineToSan(fens[ply - 1], [x.best])[0] : null;
       const gtxt = { best: 'Best move', ok: 'Good move', inaccuracy: 'Inaccuracy', mistake: 'Mistake', blunder: 'Blunder' }[x.grade];
-      info.append(h('div', { class: 'card slim grade-' + x.grade }, h('b', {}, `${moveLabel(ply - 1, x.san)} · ${gtxt}`), ' ', h('small', { class: 'muted' }, `${fmtCp(x.cpAfter)}`),
-        x.grade !== 'best' && x.grade !== 'ok' && bestSan ? h('div', { class: 'small' }, 'Best was ', h('b', {}, bestSan), x.causes ? ' · ' + x.causes.map(c => CAUSE_NICE[c]).join(', ') : '') : null,
-        x.mine && x.causes ? h('div', { class: 'row', style: 'margin-top:6px' }, Btn('Find a better move', () => startRetry(x), 'sm pri'), Btn('Why was it a mistake?', () => coach.send(`Why was ${moveLabel(ply - 1, x.san)} a mistake? What did I miss, and what habit would have stopped it?`, 'last'), 'sm')) : null));
+      info.append(h('div', { class: 'gline grade-' + x.grade }, h('b', {}, gtxt), ' ', h('span', {}, moveLabel(ply - 1, x.san)), ' ', h('small', { class: 'muted' }, `(${fmtCp(x.cpAfter)})`),
+        x.grade !== 'best' && x.grade !== 'ok' && bestSan ? h('span', { class: 'muted' }, ' · better was ', h('b', {}, bestSan)) : null,
+        x.mine && x.causes ? h('span', { class: 'gcause' }, x.causes.map(c => CAUSE_NICE[c]).join(', ').toLowerCase()) : null));
+      if (x.mine && x.causes) info.append(h('div', { class: 'row' }, Btn('Find a better move', () => startRetry(x), 'sm pri'), Btn('Why was it a mistake?', () => coach.run(`Why was ${moveLabel(ply - 1, x.san)} a mistake?`, 'last'), 'sm')));
       if (x.grade !== 'best' && x.grade !== 'ok' && x.best) board.draw([{ from: x.best.slice(0, 2), to: x.best.slice(2, 4), color: 'blue' }], []);
     }
-    if (ply === fens.length - 1) info.append(h('div', { class: 'card slim' }, h('b', {}, 'End of the game. '), gm.reviewed ? 'You\'ve reviewed this game.' : 'Wrap up with three takeaways to carry into your next games.', h('div', { class: 'row', style: 'margin-top:6px' }, Btn('Give me my takeaways', wrapUp, 'sm pri'))));
+    if (ply === fens.length - 1) info.append(h('div', { class: 'card slim' }, h('b', {}, 'End of the game. '), gm.reviewed ? 'You\'ve reviewed this game.' : 'Wrap up with your takeaways.', ' ', Btn('Give me my takeaways', wrapUp, 'sm pri')));
   }
   function startRetry(x) {
-    ply = x.ply + 1; renderMoves();
+    ply = x.ply + 1; renderMoves(); eng.pause(true); board.badge(null);
     retry = { x, fen: fens[x.ply], tries: 0, hint: 0 };
     board.restore(true); board.clearDraw(); board.set(fens[x.ply], x.ply ? [ucis[x.ply - 1].slice(0, 2), ucis[x.ply - 1].slice(2, 4)] : null, gm.me);
     info.innerHTML = '';
@@ -253,17 +255,19 @@ VIEWS.review = ({ id }) => {
   }
   function endRetry() { retry = null; }
   async function onBoardMove(o, d) {
-    if (!retry) return;
-    const g = new Chess(retry.fen); const piece = g.get(o); const promo = piece && piece.type === 'p' && (d[1] === '8' || d[1] === '1') ? 'q' : undefined;
+    const fen0 = quizCb ? fens[ply] : retry ? retry.fen : null; if (!fen0) return;
+    const g = new Chess(fen0); const piece = g.get(o); const promo = piece && piece.type === 'p' && (d[1] === '8' || d[1] === '1') ? 'q' : undefined;
     const m = safeMove(g, { from: o, to: d, promotion: promo }); if (!m) return;
+    if (quizCb) { const ok = await quizCb(m.san); if (!ok && quizCb) board.set(fen0, null, g.turn() === 'w' ? 'b' : 'w'); else if (ok) board.set(g.fen(), [m.from, m.to], null); return; }
     const msg = $('#retryMsg'); msg.textContent = 'Checking with Stockfish…';
-    const r = await evaluateMoves(retry.fen, [m.san], SET.depth + 1); if (!retry) return;
+    const r = await evaluateMoves(retry.fen, [m.san], SET.depth + 2); if (!retry) return;
     const res = r.moves[0]; const lost = parseFloat(res.win_chance_lost) || 0;
     const pz = { id: `g:${gm.id}:${retry.x.ply}`, theme: mainTheme(retry.x.bestMotifs || []) };
     if (lost < 5) {
-      beep('good'); msg.innerHTML = ''; msg.append(h('b', { class: 'okc' }, `✓ ${m.san} works! `), `(${res.score}). ` + (res.motifs.length ? 'Theme: ' + res.motifs.map(t => MOTIF_NICE[t] || t).join(', ') + '. ' : ''), 'Ask the coach why if you want the details.');
+      beep('good'); msg.innerHTML = ''; msg.append(h('b', { class: 'okc' }, `✓ ${m.san} works! `), `(${res.score}). ` + (res.motifs.length ? 'Theme: ' + res.motifs.map(t => MOTIF_NICE[t] || t).join(', ') + '. ' : ''));
       if (!retry.tries) recordPuzzle(pz, true, 'retry'); planTick('retry');
-      board.set(g.fen(), [m.from, m.to], null); retry = null;
+      const fenR = retry.fen; board.set(g.fen(), [m.from, m.to], null); retry = null;
+      const c2 = Object.assign(Object.create(ctx), { fen: () => fenR }); coachCandidate(c2, m.san).then(t => coach.say(t.replace(/^\*\*(\S+) would be /, '**$1 is ')));
     } else {
       beep('bad'); retry.tries++;
       msg.innerHTML = ''; msg.append(h('b', { class: 'badc' }, `✗ ${m.san} isn't it`), ` (${res.score}). `, res.best_reply_line ? `The answer to it: ${res.best_reply_line}. ` : '', retry.tries >= 2 ? 'Want a hint?' : 'Try again.');
@@ -277,34 +281,22 @@ VIEWS.review = ({ id }) => {
     if (!retry) return; retry.hint++; const x = retry.x; const msg = $('#retryMsg');
     const th = mainTheme(x.bestMotifs || []);
     if (retry.hint === 1) msg.textContent = th !== 'positional' ? `Hint: look for ${HINT_PHRASE[th] || th}.` : `Hint: ${x.causes && x.causes.includes('missed threat') ? 'what does your opponent threaten? Deal with that first.' : 'which of your pieces could do more?'}`;
-    else if (retry.hint === 2) { msg.textContent = `Hint: move the piece on ${x.best.slice(0, 2)}.`; board.draw([], [{ square: x.best.slice(0, 2), color: 'yellow' }]); }
+    else if (retry.hint === 2) { msg.textContent = `Hint: move the ${pieceOn(new Chess(retry.fen), x.best.slice(0, 2))}.`; board.draw([], [{ square: x.best.slice(0, 2), color: 'yellow' }]); }
     else retryReveal();
   }
   function retryReveal() { if (!retry) return; const x = retry.x; const san = uciLineToSan(retry.fen, x.pv, 4); $('#retryMsg').textContent = `The answer: ${sanLineText(retry.fen, san)}.`; board.draw([{ from: x.best.slice(0, 2), to: x.best.slice(2, 4), color: 'green' }], []); if (!retry.tries) recordPuzzle({ id: `g:${gm.id}:${x.ply}`, theme: mainTheme(x.bestMotifs || []) }, false, 'retry'); }
-  async function wrapUp() {
-    gm.reviewed = true; saveGame(gm); planTick('review');
-    const mi = moveInfo(gm) || [];
-    const be = await AI.backend();
-    if (be) coach.send('We\'ve finished reviewing this game. Give me my three most important takeaways from it as short bullet points, each a habit I can use in my next games, based on my actual mistakes (use get_game_context). Then one sentence on what I did well.');
-    else {
-      const causes = {}; for (const x of mi) if (x.mine && x.causes) for (const c of x.causes) causes[c] = (causes[c] || 0) + 1;
-      const top = Object.entries(causes).sort((a, b) => b[1] - a[1]).slice(0, 3);
-      const s = gm.sum[gm.me];
-      coach.say(`**Your takeaways from this game** (accuracy ${s.acc}%):\n` + (top.length ? top.map(([c, n]) => `- **${CAUSE_NICE[c]}** (${n}×): ${CAUSE_TIP[c]}`).join('\n') : '- No serious mistakes. Keep doing what you did: solid, safe moves and no loose pieces.') + `\n\nWell done for reviewing it. Reviewing your own games is the habit that improves players fastest.`);
-    }
-  }
-  const onKey = e => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowLeft') to(ply - 1); if (e.key === 'ArrowRight') to(ply + 1); if (e.key === 'f') board.flip(); };
+  function wrapUp() { if (!(gm.an && gm.an.done)) { toast('The game is still being analysed.'); return; } gm.reviewed = true; saveGame(gm); planTick('review'); coach.say(gameTakeaways(gm)); }
+  const onKey = e => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowLeft') to(ply - 1); if (e.key === 'ArrowRight') to(ply + 1); if (e.key === 'f') { board.flip(); badge(); } };
   document.addEventListener('keydown', onKey);
   const drawGraph = () => { graphHost.innerHTML = ''; if (gm.an && gm.an.done) { graph = EvalGraph(gm, p => to(p)); graphHost.append(graph.el); graph.set(ply); } };
   drawGraph();
   if (!(gm.an && gm.an.done)) queueAnalysis([gm.id]);
   window.onGameAnalysed = gid => { if (gid === gm.id && VIEW === 'review') { drawGraph(); to(ply); } };
   AN.onProgress = gid => { if (gid === gm.id && !(gm.an && gm.an.done)) renderInfo(); };
-  // start at your first mistake if there is one
   const first = (moveInfo(gm) || []).find(x => x.mine && (x.grade === 'blunder' || x.grade === 'mistake'));
   to(first ? first.ply + 1 : fens.length - 1);
   if (!gm.opened) { gm.opened = true; saveGame(gm); }
-  return () => { document.removeEventListener('keydown', onKey); window.onGameAnalysed = null; AN.onProgress = null; coach.stop(); board.destroy(); };
+  return () => { document.removeEventListener('keydown', onKey); window.onGameAnalysed = null; AN.onProgress = null; coach.stop(); eng.pause(); board.destroy(); };
 };
 
 /* ================= Report ================= */
@@ -316,13 +308,7 @@ VIEWS.report = () => {
     h('p', { class: 'lead' }, `${r.wins} wins, ${r.draws} draws, ${r.losses} losses. Your accuracy was ${Math.round(r.accMe)}% against your opponents' ${Math.round(r.accThem)}%. Every number here is compared with the players you actually faced, so it's a fair comparison with people rated like you.`));
   const sect = (title, keys, cls) => keys.length ? h('div', {}, h('h2', {}, title), h('div', { class: 'areas' }, keys.map(k => { const a = r.areas.find(x => x.key === k); return h('div', { class: 'card area ' + cls }, h('h3', {}, a.title), h('p', { class: 'muted' }, a.desc), cmpBar(a), cls === 'work' ? h('div', { class: 'row' }, FOCUS_TASKS[k].slice(0, 2).map(t => Btn(TASKS[t].label, () => go(TASKS[t].view, TASKS[t].arg), 'sm'))) : null); }))) : null;
   main.append(sect('What you do well', r.strengths, 'good'), sect('What we\'ll work on', r.focus, 'work'));
-  // AI summary
-  const sumBox = h('div', { class: 'card coachsum' }, h('div', { class: 'card-k' }, 'Coach\'s summary'), h('div', { class: 'sumtext' }, h('p', { class: 'muted' }, 'Ask the coach to read your report and tell you what matters most.')), Btn('Write my summary', async () => {
-    const t = sumBox.querySelector('.sumtext'); t.innerHTML = ''; t.append(h('p', { class: 'muted' }, 'Thinking…'));
-    const ctx = { fen: () => START, draw() {}, showLine() {}, preview() {}, followups() {}, where: 'the player report page (no board)' };
-    try { if (!(await AI.backend())) throw new Error('no-ai'); const txt = await AI.once('Read my player report with get_student_profile and write a short, honest coaching summary: what I do well, the one thing that would gain me the most rating points, and how this week\'s plan attacks it. Under 150 words. Do not call board tools.', ctx); t.innerHTML = ''; t.append(renderCoachText(txt, ctx)); }
-    catch { t.innerHTML = ''; t.append(renderCoachText(templateSummary(r), ctx)); }
-  }, 'sm'));
+  const sumBox = h('div', { class: 'card coachsum' }, h('div', { class: 'card-k' }, 'Coach\'s summary'), renderCoachText(templateSummary(r), { fen: () => START, draw() {}, preview() {}, hoverSquare() {} }));
   main.append(sumBox);
   main.append(h('h2', {}, 'All areas'), h('div', { class: 'card' }, h('table', { class: 't' }, h('thead', {}, h('tr', {}, h('th', {}, 'Area'), h('th', {}, 'You'), h('th', {}, 'Opponents'), h('th', {}, ''))),
     h('tbody', {}, r.areas.slice().sort((a, b) => b.edge - a.edge).map(a => h('tr', {}, h('td', {}, a.title, h('br'), h('small', { class: 'muted' }, a.unit)), h('td', { class: 'n' }, fmtArea(a, a.me)), h('td', { class: 'n' }, fmtArea(a, a.them)), h('td', {}, a.edge > 0.05 ? pill('stronger', 'ok') : a.edge < -0.05 ? pill('weaker', 'bad') : pill('similar'))))))));
@@ -337,43 +323,52 @@ function templateSummary(r) {
   return `${s ? `**What you do well:** ${s.title.toLowerCase()}. ` : ''}${f ? `\n\n**Biggest gain:** ${f.title.toLowerCase()}. ${f.desc}` : ''}\n\n**This week:** short daily sessions built around that, using positions from your own games, so the fix shows up where you actually lose points.${r.causes[0] ? `\n\n**Habit to start now:** ${CAUSE_TIP[r.causes[0][0]]}` : ''}`;
 }
 
-/* ================= Coach (analysis board) ================= */
+/* ================= Board (analysis board with the coach) ================= */
 VIEWS.coach = (arg) => {
   const main = $('#main');
-  const left = h('div', { class: 'lcol' }), right = h('div', { class: 'rcol' });
-  main.append(h('div', { class: 'rhead' }, h('div', {}, h('h2', {}, 'Ask the coach'), h('small', { class: 'muted' }, 'Set up any position, make moves, and ask about them. Paste a FEN or PGN to start from a game.'))), h('div', { class: 'split' }, left, right));
-  let startFen = arg.fen || START, hist = [], idx = -1, g = new Chess(startFen);
-  const board = Board(left, { orientation: arg.orient || 'w', onMove: (o, d) => { const p = g.get(o); const promo = p && p.type === 'p' && (d[1] === '8' || d[1] === '1') ? 'q' : undefined; const m = safeMove(g, { from: o, to: d, promotion: promo }); if (!m) return show(); beep(m.captured ? 'capture' : 'move'); hist = hist.slice(0, idx + 1); hist.push(m.san); idx++; show(); } });
-  const engBox = h('div', { class: 'engline muted small' });
-  const movesEl = h('div', { class: 'movelist' });
-  left.append(h('div', { class: 'nav' }, h('button', { class: 'btn sm', onclick: () => nav(-99) }, '⏮'), h('button', { class: 'btn sm', onclick: () => nav(-1) }, '◀'), h('button', { class: 'btn sm', onclick: () => nav(1) }, '▶'), h('button', { class: 'btn sm', onclick: () => board.flip() }, '⇅'),
-    h('button', { class: 'btn sm', onclick: loadDlg }, 'Load FEN/PGN'), h('button', { class: 'btn sm', onclick: () => { startFen = START; hist = []; idx = -1; show(); } }, 'Reset')), engBox, movesEl);
+  let startFen = arg.fen || START, hist = [], idx = -1, g = new Chess(startFen), quizCb = null;
+  const L = anaLayout(main);
+  const board = Board(L.left, { orientation: arg.orient || 'w', onMove: (o, d) => onMove(o, d) });
+  const status = h('div', { class: 'gline muted' }, '');
+  L.left.append(navBar([['⏮', 'Start', () => nav(-999)], ['◀', 'Back (←)', () => nav(-1)], ['▶', 'Forward (→)', () => nav(1)], ['⏭', 'End', () => nav(999)], ['⇅', 'Flip (F)', () => board.flip()]]),
+    h('div', { class: 'row' }, Btn('Load PGN / FEN', loadDlg, 'sm'), Btn('Save PGN', savePgn, 'sm'), Btn('Play vs sparring partner', () => go('spar'), 'sm'), Btn('New', () => { startFen = START; hist = []; idx = -1; show(); }, 'sm ghost')), status);
+  const eng = EnginePanel(board, { onLine: sans => { hist = hist.slice(0, idx + 1).concat(sans); idx = hist.length - 1; show(); } });
+  const table = MoveTable({ onPick: p => { idx = p - 1; show(); } });
+  L.mid.append(eng.el, h('div', { class: 'tabsm' }, h('b', {}, 'Moves'), h('span', { class: 'muted small' }, 'Click an engine move to play it')), table.el);
+  const fenAt = i => { const x = new Chess(startFen); for (let k = 0; k <= i; k++) x.move(hist[k]); return x.fen(); };
   const ctx = { where: 'a free analysis board', fen: () => g.fen(), draw: (a, s) => board.draw(a, s), showLine: (f, l, lab) => board.preview(f, l, lab, true), preview: (f, l, lab, pin) => board.preview(f, l, lab, pin), hoverSquare: (s, on) => board.hoverSquare(s, on),
-    lastMove: () => idx >= 0 ? { ply: plyOf(startFen) + idx, san: hist[idx], fenBefore: (() => { const x = new Chess(startFen); for (let i = 0; i < idx; i++) x.move(hist[i]); return x.fen(); })() } : null,
-    fenAtPly: p => { const x = new Chess(startFen); if (plyOf(startFen) === p) return x.fen(); for (let i = 0; i <= idx; i++) { x.move(hist[i]); if (plyOf(x.fen()) === p) return x.fen(); } return null; } };
-  const coach = CoachPanel(ctx, { greeting: arg.greeting || 'Make a move or load a position, then ask me anything: "what\'s the plan here?", "why not Nf3?", "is there a tactic?".' });
-  right.append(coach.el);
+    lastMove: () => idx >= 0 ? { ply: plyOf(startFen) + idx, san: hist[idx], fenBefore: fenAt(idx - 1) } : null,
+    fenAtPly: p => { const x = new Chess(startFen); if (plyOf(startFen) === p) return x.fen(); for (let i = 0; i <= idx; i++) { x.move(hist[i]); if (plyOf(x.fen()) === p) return x.fen(); } return null; },
+    pauseEngine: () => eng.pause(), resumeEngine: () => { if (!quizCb) eng.resume(); },
+    startQuiz: cb => { quizCb = cb; eng.pause(true); board.clearDraw(); }, endQuiz: () => { quizCb = null; eng.resume(); } };
+  const coach = CoachPanel(ctx, { greeting: arg.greeting || 'Make moves or load a game, then use the buttons or ask, for example **"what about Bc4?"**, **"threats"** or **"plan"**. Every answer is checked by Stockfish.' });
+  L.right.append(coach.el);
+  async function onMove(o, d) {
+    const p = g.get(o); const promo = p && p.type === 'p' && (d[1] === '8' || d[1] === '1') ? 'q' : undefined;
+    const t = new Chess(g.fen()); const m = safeMove(t, { from: o, to: d, promotion: promo }); if (!m) return show();
+    if (quizCb) { const ok = await quizCb(m.san); if (!ok) { board.set(g.fen(), null, g.turn()); return; } }
+    beep(m.captured ? 'capture' : 'move'); hist = hist.slice(0, idx + 1); hist.push(m.san); idx++; show();
+  }
   function nav(d) { idx = clamp(idx + d, -1, hist.length - 1); show(); }
   function show() {
-    g = new Chess(startFen); for (let i = 0; i <= idx; i++) g.move(hist[i]);
-    board.restore(true); board.clearDraw(); board.set(g.fen(), null, g.turn());
-    movesEl.innerHTML = ''; let p = plyOf(startFen);
-    hist.forEach((s, i) => { if ((p + i) % 2 === 0 || i === 0) movesEl.append(h('span', { class: 'n' }, Math.floor((p + i) / 2) + 1 + ((p + i) % 2 ? '...' : '.'))); movesEl.append(h('button', { class: 'mv' + (i === idx ? ' on' : ''), onclick: () => { idx = i; show(); } }, s)); });
-    coach.refresh();
-    const fen = g.fen(); engBox.textContent = 'Stockfish thinking…';
-    analyse(fen, { depth: SET.depth + 3, multipv: 1, tag: 'eval' }).then(a => { if (g.fen() !== fen) return; if (!a) { engBox.textContent = Engine.failed ? 'Stockfish isn\'t available here.' : ''; return; } if (a.over) { engBox.textContent = a.mate ? 'Checkmate.' : 'Draw.'; return; } const l = a.lines[0]; board.setEval(l.cp); engBox.textContent = `${fmtCp(l.cp)} · ${verdict(l.cp)} · best: ${sanLineText(fen, l.san.slice(0, 6))}`; });
+    g = new Chess(startFen); let last = null; for (let i = 0; i <= idx; i++) { const m = g.move(hist[i]); last = [m.from, m.to]; }
+    board.restore(true); board.clearDraw(); board.set(g.fen(), last, g.turn());
+    table.render({ sans: hist, startPly: plyOf(startFen), cur: idx + 1 });
+    status.textContent = g.isCheckmate() ? 'Checkmate.' : g.isDraw() ? 'Draw.' : `${sideName(g.turn())} to move${g.inCheck() ? ' (in check)' : ''}.`;
+    eng.set(g.fen()); coach.refresh();
   }
+  function savePgn() { const x = new Chess(startFen); hist.forEach(s => x.move(s)); if (startFen !== START) { x.header('SetUp', '1', 'FEN', startFen); } download('analysis.pgn', x.pgn(), 'application/x-chess-pgn'); }
   function loadDlg() {
-    const ta = h('textarea', { rows: 6, placeholder: 'FEN, or a PGN' });
-    const close = modal('Load a position', ta, h('div', { class: 'row' }, Btn('Load', () => {
+    const ta = h('textarea', { rows: 6, placeholder: 'Paste a FEN or a PGN' });
+    const close = modal('Load a position or game', ta, h('div', { class: 'row' }, Btn('Load', () => {
       const t = ta.value.trim(); try { const x = new Chess(t); startFen = x.fen(); hist = []; idx = -1; close(); show(); return; } catch {}
-      const x = new Chess(); try { x.loadPgn(t); startFen = START; hist = x.history(); idx = hist.length - 1; close(); show(); } catch { toast('That isn\'t a FEN or PGN I can read.'); }
+      const x = new Chess(); try { x.loadPgn(t); const hd = x.header(); startFen = hd.FEN || START; hist = x.history(); idx = hist.length - 1; close(); show(); } catch { toast('That isn\'t a FEN or PGN I can read.'); }
     }, 'pri')));
   }
-  const onKey = e => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowLeft') nav(-1); if (e.key === 'ArrowRight') nav(1); };
+  const onKey = e => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowLeft') nav(-1); if (e.key === 'ArrowRight') nav(1); if (e.key === 'f') board.flip(); };
   document.addEventListener('keydown', onKey);
   show();
-  return () => { document.removeEventListener('keydown', onKey); coach.stop(); board.destroy(); };
+  return () => { document.removeEventListener('keydown', onKey); coach.stop(); eng.pause(); board.destroy(); };
 };
 
 /* ================= Settings ================= */
@@ -382,37 +377,23 @@ VIEWS.settings = () => {
   const inp = (obj, key, label, desc, type = 'text', after) => { const i = h('input', { type, value: obj[key] ?? '', 'aria-label': label, onchange: () => { obj[key] = type === 'number' ? +i.value : i.value.trim(); obj === SET ? saveSet() : saveS(); after && after(); } }); return h('div', { class: 'opt' }, h('label', {}, label, desc ? h('small', {}, desc) : null), i); };
   const tog = (key, label, desc) => { const b = h('button', { class: 'tog' + (SET[key] ? ' on' : ''), 'aria-pressed': String(!!SET[key]), 'aria-label': label, onclick: () => { SET[key] = !SET[key]; saveSet(); b.classList.toggle('on', SET[key]); b.setAttribute('aria-pressed', String(SET[key])); } }); return h('div', { class: 'opt' }, h('label', {}, label, desc ? h('small', {}, desc) : null), b); };
   const sel = (key, label, desc, opts) => { const s = h('select', { 'aria-label': label, onchange: () => { SET[key] = isNaN(+s.value) ? s.value : +s.value; saveSet(); } }, opts.map(([v, t]) => h('option', { value: v }, t))); s.value = SET[key]; return h('div', { class: 'opt' }, h('label', {}, label, desc ? h('small', {}, desc) : null), s); };
-  const aiStatus = h('small', {}, '…'); AI.backend().then(be => { aiStatus.textContent = be === 'claude' ? 'Connected: Claude (built in, because you opened the tutor inside Claude). Nothing to set up.' : be === 'key' ? 'Connected with your Anthropic API key.' : inClaude() ? 'Claude isn\'t available in this view.' : 'Not connected. The engine coach still explains positions, but can\'t answer free questions.'; });
+  const levels = h('div', { class: 'stylepick' }, Object.entries(LEVELS).map(([k, l]) => h('button', { class: 'stylebtn' + (lvl() === k ? ' on' : ''), onclick: e => { SET.level = k; saveSet(); levels.querySelectorAll('.stylebtn').forEach(x => x.classList.remove('on')); e.currentTarget.classList.add('on'); } }, h('b', {}, l.name), h('span', {}, l.desc))));
   main.append(h('h1', {}, 'Settings'),
-    h('h2', {}, 'You'), h('div', { class: 'set' }, inp(S.profile, 'name', 'Name', 'What the coach calls you'), inp(S.profile, 'lichess', 'Lichess username'), inp(S.profile, 'chesscom', 'Chess.com username'), inp(S.profile, 'rating', 'Rating', 'Filled in from your newest game; used to pitch explanations and the sparring partner', 'number'),
+    h('h2', {}, 'You'), h('div', { class: 'set' }, inp(S.profile, 'name', 'Name', 'What the coach calls you'), inp(S.profile, 'lichess', 'Lichess username'), inp(S.profile, 'chesscom', 'Chess.com username'), inp(S.profile, 'rating', 'Rating', 'Filled in from your newest game; used for the sparring partner', 'number'),
       h('div', { class: 'opt' }, h('label', {}, 'Time per day', h('small', {}, 'Your weekly plan fits this')), (() => { const s = h('select', { onchange: () => { S.profile.minutes = +s.value; saveS(); buildPlan(true); } }, [10, 15, 20, 30, 45].map(m => h('option', { value: m }, m + ' minutes'))); s.value = S.profile.minutes; return s; })())),
-    h('h2', {}, 'AI coach'), h('div', { class: 'set' }, h('div', { class: 'opt' }, h('label', {}, 'Status', aiStatus)),
-      inClaude() ? null : inp(SET, 'aiKey', 'Anthropic API key', 'Only needed on the website version. Stored in this browser only and sent only to Anthropic. Get one at console.anthropic.com.', 'password', () => { AI._sdk = null; }),
-      inClaude() ? null : sel('aiModel', 'Model', 'Opus is the strongest teacher; Sonnet and Haiku are faster and cheaper', [['claude-opus-5-5', 'Claude Opus 5.5'], ['claude-sonnet-5-5', 'Claude Sonnet 5.5'], ['claude-haiku-5-5', 'Claude Haiku 5.5']]),
-      tog('aiOff', 'Use the engine coach only', 'Turns off Claude; explanations come from Stockfish and simple rules')),
-    h('h2', {}, 'Make the coach your own'), promptEditor(),
-    h('h2', {}, 'Board and engine'), h('div', { class: 'set' }, tog('sound', 'Sounds'), tog('coords', 'Board coordinates'), tog('showEval', 'Show the evaluation bar'),
-      sel('depth', 'Analysis depth', 'Deeper is more accurate but slower, especially for importing many games', [[9, 'Fast (depth 9)'], [11, 'Normal (depth 11)'], [14, 'Deep (depth 14)']])),
+    h('h2', {}, 'Coach'), h('p', { class: 'muted' }, 'The coach runs entirely on Stockfish in your browser: no account, no API key, nothing to pay. Choose how much it tells you.'), levels,
+    h('h2', {}, 'Board and engine'), h('div', { class: 'set' }, tog('sound', 'Sounds'), tog('coords', 'Board coordinates'), tog('showEval', 'Show the evaluation bar'), tog('arrow', 'Best-move arrow', 'Stockfish\'s best move as a pale blue arrow on the board'),
+      sel('depth', 'Game analysis depth', 'Deeper is more accurate but slower, especially for importing many games', [[9, 'Fast (depth 9)'], [11, 'Normal (depth 11)'], [14, 'Deep (depth 14)']]),
+      sel('liveDepth', 'Live analysis depth', 'How deep Stockfish searches next to the board', [[14, 'Quick (14)'], [18, 'Normal (18)'], [22, 'Deep (22)']])),
     h('h2', {}, 'Your data'), h('div', { class: 'set' },
       h('div', { class: 'opt' }, h('label', {}, 'Where your progress is saved', h('small', {}, Sync.label()))),
-      h('div', { class: 'opt' }, h('label', {}, 'Back up', h('small', {}, 'Profile, games, analysis, plan and puzzle history in one file')), Btn('Download', () => download(`chess-tutor-backup-${today()}.json`, JSON.stringify({ app: 'chess-tutor', v: 1, state: S, settings: { ...SET, aiKey: '' } })), 'sm')),
+      h('div', { class: 'opt' }, h('label', {}, 'Back up', h('small', {}, 'Profile, games, analysis, plan and puzzle history in one file')), Btn('Download', () => download(`chess-tutor-backup-${today()}.json`, JSON.stringify({ app: 'chess-tutor', v: 1, state: S, settings: SET })), 'sm')),
       h('div', { class: 'opt' }, h('label', {}, 'Restore', h('small', {}, 'Load a backup file (merges games)')), Btn('Load file', restore, 'sm')),
       h('div', { class: 'opt' }, h('label', {}, 'Start over', h('small', {}, 'Deletes everything in this browser')), h('button', { class: 'btn sm red', onclick: () => askYes('Delete all tutor data?', 'Games, report, plan and puzzle history will be deleted.', 'Delete everything', () => { for (const id of Object.keys(S.games)) Sync.delGame(id); S = {}; normState(); saveS(true); go('home'); }) }, 'Reset'))),
     h('p', { class: 'muted small' }, 'Engine: Stockfish 19 (GPL-3.0). Board: chessground (GPL-3.0). Rules: chess.js (BSD-2). Pieces: cburnett.'));
 };
-function promptEditor() {
-  const ta = h('textarea', { rows: 6, placeholder: 'Write how you want the coach to teach you. Example: "Be blunt. Always ask me for my candidate moves first. Use the Socratic method. Relate everything to the King\'s Indian."' }); ta.value = SET.customPrompt;
-  const show = h('pre', { class: 'promptshow' });
-  const tabs = h('div', { class: 'stylepick' });
-  const paint = () => { tabs.querySelectorAll('.stylebtn').forEach(b => b.classList.toggle('on', b.dataset.k === SET.style)); show.textContent = SET.style === 'custom' ? '' : STYLES[SET.style].prompt; show.hidden = SET.style === 'custom'; ta.hidden = SET.style !== 'custom'; };
-  for (const [k, s] of Object.entries(STYLES).concat([['custom', { name: 'My prompt', who: 'Write your own', desc: 'Your words decide how the coach works for you.' }]])) tabs.append(h('button', { class: 'stylebtn', 'data-k': k, onclick: () => { SET.style = k; saveSet(); paint(); } }, h('b', {}, s.name), h('small', {}, s.who), h('span', {}, s.desc)));
-  ta.addEventListener('input', () => { SET.customPrompt = ta.value; saveSet(); });
-  const copyBtn = Btn('Start from the selected style', () => { const base = STYLES[SET.style] || STYLES.coach; SET.customPrompt = base.prompt.replace(/^Style:[^\n]*\n/, ''); SET.style = 'custom'; ta.value = SET.customPrompt; saveSet(); paint(); }, 'sm');
-  const wrap = h('div', { class: 'card' }, h('p', { class: 'muted', style: 'margin-top:0' }, 'A prompt decides how the coach works for you: how deep it goes, how much it gives away, how long its answers are. Pick a style, or copy one and edit it.'), tabs, show, ta, h('div', { class: 'row' }, copyBtn), h('details', {}, h('summary', {}, 'What the coach always does (built from research on good human coaches)'), h('pre', { class: 'promptshow' }, COACH_BASE)));
-  paint(); return wrap;
-}
 function restore() {
   const inp = h('input', { type: 'file', accept: '.json,application/json' });
-  inp.onchange = async () => { try { const j = JSON.parse(await inp.files[0].text()); if (j.app !== 'chess-tutor' || !j.state) throw 0; const games = { ...S.games, ...(j.state.games || {}) }; S = j.state; S.games = games; normState(); if (j.settings) { const key = SET.aiKey; Object.assign(SET, j.settings, { aiKey: key }); saveSet(); } saveS(true); for (const g of Object.values(S.games)) Sync.putGame(g); toast('Restored'); go('home'); } catch { toast('That file isn\'t a Chess Tutor backup.'); } };
+  inp.onchange = async () => { try { const j = JSON.parse(await inp.files[0].text()); if (j.app !== 'chess-tutor' || !j.state) throw 0; const games = { ...S.games, ...(j.state.games || {}) }; S = j.state; S.games = games; normState(); if (j.settings) { Object.assign(SET, j.settings); saveSet(); } saveS(true); for (const g of Object.values(S.games)) Sync.putGame(g); toast('Restored'); go('home'); } catch { toast('That file isn\'t a Chess Tutor backup.'); } };
   inp.click();
 }

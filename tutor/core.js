@@ -59,7 +59,7 @@ function sanLineText(fen, sans) { let ply = plyOf(fen); return sans.map((s, i) =
 
 /* ================= settings and state ================= */
 const SK = 'ct-settings', STK = 'ct-state';
-const SET = Object.assign({ sound: true, coords: true, depth: 11, aiKey: '', aiModel: 'claude-opus-5-5', aiOff: false, style: 'coach', customPrompt: '', showEval: true }, (() => { try { return JSON.parse(localStorage.getItem(SK) || '{}'); } catch { return {}; } })());
+const SET = Object.assign({ sound: true, coords: true, depth: 11, level: 'club', showEval: true, live: true, arrow: true, multipv: 3, liveDepth: 18 }, (() => { try { return JSON.parse(localStorage.getItem(SK) || '{}'); } catch { return {}; } })());
 const saveSet = () => { try { localStorage.setItem(SK, JSON.stringify(SET)); } catch {} };
 let S = (() => { try { return JSON.parse(localStorage.getItem(STK) || 'null'); } catch { return null; } })() || {};
 function normState() {
@@ -171,6 +171,7 @@ const Engine = {
         const inf = { type: sc[1], v: +sc[2], pv: pv[1].split(' '), depth: +(dp && dp[1]) };
         (j.lines || (j.lines = []))[k - 1] = inf;
         if (k === 1) { j.info = inf; j.onInfo && j.onInfo(inf); }
+        j.onLines && j.onLines(j.lines, inf.depth);
       }
     } else if (line.startsWith('bestmove')) {
       const best = line.split(' ')[1]; this.cur = null;
