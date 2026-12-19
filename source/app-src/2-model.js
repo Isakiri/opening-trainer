@@ -69,7 +69,7 @@ const PK = 'linelab-progress';
 let P = (() => { try { return JSON.parse(localStorage.getItem(PK) || 'null'); } catch { return null; } })() || {};
 function normP() { for (const [k, v] of Object.entries({ cards: {}, disc: {}, log: {}, days: [], best: {}, puz: {}, mcards: {}, depth: {}, modes: {}, reset: {}, upd: 0 })) if (P[k] == null) P[k] = v; }
 normP();
-const saveP = () => { P.upd = Date.now(); try { localStorage.setItem(PK, JSON.stringify(P)); } catch { toast('Could not save progress in this browser.'); } Sync.metaSoon(); };
+const saveP = () => { P.upd = Date.now(); try { localStorage.setItem(PK, JSON.stringify(P)); } catch { toast('Could not save progress in this browser.'); } Sync.metaSoon(); if (typeof Gist !== 'undefined') Gist.push(); };
 const cs = id => P.cards[id] || null;
 const isLearned = id => !!cs(id);
 const isDue = id => { const c = cs(id); return !!c && c.due <= Date.now(); };
@@ -133,8 +133,8 @@ const Sync = {
     else for (const [k, v] of Object.entries(m.depth || {})) if (!P.depth[k]) { P.depth[k] = v; ch = true; }
     return ch;
   },
-  set(st) { this.state = st; document.querySelectorAll('[data-sync]').forEach(el => { el.dataset.s = st; }); document.querySelectorAll('[data-synctext]').forEach(el => { el.textContent = this.label(); }); },
-  label() { return { synced: 'Synced to your Claude account', connecting: 'Connecting…', error: 'Sync paused, retrying', local: 'Saved in this browser' }[this.state] || ''; },
+  set(st) { this.state = st; const vis = st === 'local' && typeof Gist !== 'undefined' && Gist.on ? (Gist.state === 'synced' ? 'synced' : Gist.state === 'syncing' ? 'connecting' : 'error') : st; document.querySelectorAll('[data-sync]').forEach(el => { el.dataset.s = vis; }); document.querySelectorAll('[data-synctext]').forEach(el => { el.textContent = this.label(); }); },
+  label() { if (this.state === 'local' && typeof Gist !== 'undefined' && Gist.on) return Gist.state === 'synced' ? 'Synced with your GitHub' : Gist.label(); return { synced: 'Synced to your Claude account', connecting: 'Connecting…', error: 'Sync paused, retrying', local: 'Saved in this browser only' }[this.state] || ''; },
   enqueue(fn) { if (!this.db) return; this.queue.push(fn); this.pump(); },
   async pump() { if (this.busy) return; this.busy = true; while (this.queue.length) { const fn = this.queue.shift(); try { await fn(); if (this.state === 'error') this.set('synced'); } catch (e) { console.warn('sync write', e); this.set('error'); } } this.busy = false; },
   putCard(id) { if (!this.db || !P.cards[id]) return; const v = { k: id, ...P.cards[id] }; this.enqueue(() => this.db.doc(`data/users/${this.uid}/linelab/cards/${this.b64(id)}`).set(v)); },
@@ -147,10 +147,62 @@ function exportCode() { return 'LL1.' + btoa(unescape(encodeURIComponent(JSON.st
 function importData(text) {
   text = String(text || '').trim(); let obj;
   try { obj = text.startsWith('LL1.') ? JSON.parse(decodeURIComponent(escape(atob(text.slice(4))))) : JSON.parse(text); } catch { return false; }
+  if (!mergeInto(obj)) return false;
+  saveP(); return true;
+}
+
+/* ---------- sync across browsers on the website: a private GitHub Gist holds the progress ---------- */
+const GK = 'linelab-gist';
+const Gist = {
+  cfg: (() => { try { return JSON.parse(localStorage.getItem(GK) || 'null'); } catch { return null; } })(),
+  state: 'off', t: null, busy: false, again: false, lastPull: 0, FILE: 'line-lab-progress.json',
+  get on() { return !!(this.cfg && this.cfg.token); },
+  save() { try { localStorage.setItem(GK, JSON.stringify(this.cfg)); } catch {} },
+  label() { return { off: 'Not connected', syncing: 'Syncing…', synced: 'Synced with your GitHub', error: 'Sync failed, will retry', bad: 'GitHub token not accepted' }[this.state]; },
+  set(s) { this.state = s; document.querySelectorAll('[data-gist]').forEach(el => { el.textContent = this.label(); }); if (s === 'synced' || s === 'error') Sync.set(Sync.state); },
+  async api(path, opts = {}) {
+    const r = await fetch('https://api.github.com' + path, { ...opts, headers: { Authorization: 'Bearer ' + this.cfg.token, Accept: 'application/vnd.github+json', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+    if (r.status === 401 || r.status === 403) { this.set('bad'); throw new Error('auth'); }
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  },
+  async findOrCreate() {
+    if (this.cfg.id) return this.cfg.id;
+    for (let page = 1; page <= 5; page++) {
+      const list = await this.api(`/gists?per_page=100&page=${page}`);
+      const g = list.find(x => x.files && x.files[this.FILE]); if (g) { this.cfg.id = g.id; this.save(); return g.id; }
+      if (list.length < 100) break;
+    }
+    const g = await this.api('/gists', { method: 'POST', body: JSON.stringify({ description: 'Line Lab chess trainer progress (synced between your browsers)', public: false, files: { [this.FILE]: { content: JSON.stringify(P) } } }) });
+    this.cfg.id = g.id; this.save(); return g.id;
+  },
+  async pull() {
+    if (!this.on) return; this.set('syncing');
+    try {
+      const id = await this.findOrCreate(); const g = await this.api('/gists/' + id);
+      const f = g.files[this.FILE]; let text = f && f.content;
+      if (f && f.truncated && f.raw_url) text = await (await fetch(f.raw_url)).text();
+      if (text) { const before = JSON.stringify(P); mergeInto(JSON.parse(text)); if (JSON.stringify(P) !== before) { try { localStorage.setItem(PK, JSON.stringify(P)); } catch {} rerender(); } }
+      this.lastPull = Date.now(); this.set('synced'); this.push(0);
+    } catch (e) { console.warn('gist pull', e); if (this.state !== 'bad') this.set('error'); }
+  },
+  push(ms = 4000) { if (!this.on) return; clearTimeout(this.t); this.t = setTimeout(() => this.doPush(), ms); },
+  async doPush() {
+    if (this.busy) { this.again = true; return; } this.busy = true;
+    try { const id = await this.findOrCreate(); await this.api('/gists/' + id, { method: 'PATCH', body: JSON.stringify({ files: { [this.FILE]: { content: JSON.stringify(P) } } }) }); this.set('synced'); }
+    catch (e) { console.warn('gist push', e); if (this.state !== 'bad') { this.set('error'); this.push(30000); } }
+    this.busy = false; if (this.again) { this.again = false; this.push(500); }
+  },
+  async connect(token) { this.cfg = { token: token.trim() }; this.save(); await this.pull(); return this.state === 'synced'; },
+  disconnect() { this.cfg = null; try { localStorage.removeItem(GK); } catch {} this.set('off'); },
+};
+// merge another copy of the progress into this one: for each move the most recent review wins
+function mergeInto(obj) {
   if (!obj || typeof obj !== 'object' || !obj.cards) return false;
-  // merge: keep whichever copy of each card was reviewed last
-  for (const [k, v] of Object.entries(obj.cards)) { const l = P.cards[k]; if (!l || (v.last || 0) > (l.last || 0)) { P.cards[k] = v; Sync.putCard(k); } }
+  for (const [k, v] of Object.entries(obj.reset || {})) if (!(P.reset[k] >= v)) P.reset[k] = v;
+  const wiped = (k, t) => (P.reset[k.split('|')[0]] || 0) > (t || 0);
+  for (const [k, v] of Object.entries(obj.cards)) { if (wiped(k, v.last)) continue; const l = P.cards[k]; if (!l || (v.last || 0) > (l.last || 0)) { P.cards[k] = v; Sync.putCard(k); } }
   for (const [k, v] of Object.entries(obj.mcards || {})) { const l = P.mcards[k]; if (!l || (v.upd || 0) > (l.upd || 0)) { P.mcards[k] = v; Sync.putM(v); } }
   Sync.mergeMeta({ ...obj, upd: obj.upd || 0 });
-  saveP(); return true;
+  return true;
 }

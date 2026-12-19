@@ -11,5 +11,6 @@ window.addEventListener('resize', () => { if (cg) cg.redrawAll(); });
 applyLooks();
 route();
 Sync.init();
+if (!inClaude() && Gist.on) { Gist.pull(); addEventListener('focus', () => { if (Date.now() - Gist.lastPull > 60000) Gist.pull(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(Gist.t); Gist.doPush(); } }); }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !inClaude() && window.top === window && !window.SF_CDN) navigator.serviceWorker.register('sw.js').catch(() => {});
-window.__LL = { S, G, P, COURSES, startMode, openCourse, move: (san) => { const g = G.game(); const mv = g.move(san); onBoardMove(mv.from, mv.to); }, Engine };
+window.__LL = { Gist, S, G, P, COURSES, startMode, openCourse, move: (san) => { const g = G.game(); const mv = g.move(san); onBoardMove(mv.from, mv.to); }, Engine };

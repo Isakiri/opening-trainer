@@ -1,0 +1,99 @@
+# Caro-Kann for Black.
+E | Classical: 4...Bf5 main line | e4 {White takes the center.} =c6 {The Caro-Kann: prepare ...d5 with a pawn behind it, so you never have a weak d-pawn.} d4 =d5 {Challenge e4 straight away.} Nc3 {The main line: White defends e4.} =dxe4 {Take it. You give up the center but get easy development.} Nxe4 =Bf5 {The Classical: develop the light-squared bishop outside the pawn chain before ...e6.} Ng3 {Hits the bishop.} =Bg6 {Drop back and keep the bishop.} h4 {White wants to trap the bishop with h5.} =h6 {Give the bishop a home on h7.} Nf3 =Nd7 {Stop Ne5 and prepare ...Ngf6.} h5 =Bh7 Bd3 =Bxd3 {Trade off the bishop. The light squares are no longer a worry.} Qxd3 =e6 {Now the pawn goes to e6 with your bishop already outside.}
+E | Classical: 6.Nf3 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 {White skips h4 for now.} =Nd7
+E | Classical: 6.h4 7.Nf3 order with 7.h5 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 h5 {White plays h5 first.} =Bh7
+E | Classical: 5.Nc5 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc5 {The knight jumps to c5 and eyes b7.} =e5 {Hit back in the center right away.}
+E | Classical: 5.Qf3 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Qf3 {An unusual try.}
+E | Classical: 5.Bd3? | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Bd3 {This drops a pawn.} =Qxd4 {Take it: d4 is undefended.}
+E | Classical: 3.Nd2 | e4 c6 d4 d5 Nd2 {Another way to defend e4.} =dxe4 Nxe4 =Bf5 {Same as 3.Nc3.}
+E | Advance: 4.Nf3 | e4 c6 d4 d5 e5 {The Advance Variation: White grabs space.} =Bf5 {Develop the bishop before ...e6, the whole point of the Caro-Kann.} Nf3 {The calm Short Variation.} =e6 Be2 =c5 {Strike at the base of the chain.}
+E | Advance: 4.Nc3 | e4 c6 d4 d5 e5 Bf5 Nc3 =e6 g4 {White chases the bishop.} =Bg6 Nge2 =c5 {Counterattack in the center.}
+E | Advance: 4.h4 | e4 c6 d4 d5 e5 Bf5 h4 {White wants h5 to trap the bishop.} =h5 {Stop the h-pawn cold.}
+E | Advance: 4.Bd3 | e4 c6 d4 d5 e5 Bf5 Bd3 {White offers a bishop trade.} =Bxd3 Qxd3 =e6
+E | Advance: 4.c4 | e4 c6 d4 d5 e5 Bf5 c4 =e6
+E | Exchange: 4.Bd3 | e4 c6 d4 d5 exd5 {The Exchange Variation.} =cxd5 Bd3 {White aims at your kingside.} =Nc6 c3 =Nf6 {Develop.} Bf4 =Bg4 {Get the bishop out actively.}
+E | Panov: 4.c4 | e4 c6 d4 d5 exd5 cxd5 c4 {The Panov Attack: White accepts an isolated pawn for activity.} =Nf6 Nc3 =e6 Nf3 =Be7
+E | Two Knights: 2.Nc3 | e4 c6 Nc3 =d5 Nf3 {The Two Knights Variation.} =Bg4 {Pin the knight.} h3 =Bxf3 Qxf3 =e6
+E | King's Indian Attack: 2.d3 | e4 c6 d3 {White keeps it quiet.} =d5 Nd2 =e5 {Take the center.}
+E | Fantasy: 3.f3 | e4 c6 d4 d5 f3 {The Fantasy Variation.} =e6 {Keep it solid.} Nc3 Nd7 a3 b5 Bd3 a6 Nce2 c5 c3 e5 Bc2 Bb7 f4 =exd4 {Take first: ...Qh4+ looks tempting but lets White untangle.}
+E | 2.c4 | e4 c6 c4 =d5 exd5 =cxd5 cxd5 =Nf6 {Win the pawn back later with ...Nxd5.}
+E | 2.Nf3 | e4 c6 Nf3 =d5 Nc3 {Back to the Two Knights.}
+E | Classical: 6.Bc4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Bc4 {White aims at f7.} =e6 {Close the diagonal.}
+E | Advance: 4.Nf3 6.O-O | e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 O-O
+E | Advance: 4.Nc3 5.g4 6.Nge2 c5 7.f4 | e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 f4
+E | Exchange: 4.Bd3 6.Ne2 | e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Ne2
+E | Classical: 11.Ne4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Ne4
+E | Classical: 11.Bf4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4
+E | Two Knights: 3.d4 | e4 c6 Nc3 d5 d4
+A | Classical: 6.Bc4 e6 7.N1e2 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Bc4 e6 N1e2
+A | Classical: 6.N1e2 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 N1e2
+A | Classical: 6.h4 h6 7.Nf3 Nd7 8.Bd3 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 Bd3
+A | Classical: 5.Ng3 6.Nh3 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nh3
+A | Classical: 5.Nc3 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc3
+A | Classical: 5.Ng5 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5
+A | Classical: 5.Nc5 6.Qe2 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc5 e5 Qe2
+A | Advance: 4.Nf3 5.Be2 c5 6.c4 | e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 c4
+A | Advance: 4.Nf3 5.Be2 c5 6.c3 | e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 c3
+A | Advance: 4.Nf3 5.Bd3 | e4 c6 d4 d5 e5 Bf5 Nf3 e6 Bd3
+A | Advance: 4.Nf3 5.Be3 | e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be3
+A | Advance: 4.Nc3 5.Be3 | e4 c6 d4 d5 e5 Bf5 Nc3 e6 Be3
+A | Advance: 4.Nc3 5.Nf3 | e4 c6 d4 d5 e5 Bf5 Nc3 e6 Nf3
+A | Advance: 4.Nc3 5.g4 6.h4 | e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 h4
+A | Advance: 4.Ne2 | e4 c6 d4 d5 e5 Bf5 Ne2
+A | Advance: 4.g4 | e4 c6 d4 d5 e5 Bf5 g4
+A | Advance: 4.Be3 | e4 c6 d4 d5 e5 Bf5 Be3
+A | Advance: 4.h4 5.c4 | e4 c6 d4 d5 e5 Bf5 h4 h5 c4
+A | Advance: 4.h4 5.Ne2 | e4 c6 d4 d5 e5 Bf5 h4 h5 Ne2
+A | Exchange: 4.Nf3 | e4 c6 d4 d5 exd5 cxd5 Nf3
+A | Exchange: 4.Bd3 5.c3 6.h3 | e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 h3
+A | Exchange: 4.Bd3 6.Bf4 7.Qb3 | e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Nf3
+A | Panov: 7.a3 | e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 a3
+A | Panov: 5.Nc3 6.Bg5 | e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Bg5
+A | Panov: 5.c5 | e4 c6 d4 d5 exd5 cxd5 c4 Nf6 c5
+A | Fantasy: 4.c3 | e4 c6 d4 d5 f3 e6 c3
+A | Fantasy: 4.Be3 | e4 c6 d4 d5 f3 e6 Be3
+A | Two Knights: 6.g3 | e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 g3
+A | Two Knights: 4.h3 5.Qxf3 e6 6.Be2 | e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 Be2
+A | 2.d3 3.Nd2 e5 4.c3 | e4 c6 d3 d5 Nd2 e5 c3
+F | Classical: 11.Bd2 Be7 12.Qe2 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Be7 Qe2
+F | Classical: 11.Bd2 Be7 12.Ne4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Be7 Ne4
+F | Classical: 11.Bf4 Qa5+ 12.c3 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 Qa5+ c3
+F | Classical: 10.Qxd3 e6 11.Rh4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Rh4
+F | Classical: 6.Nf3 Nd7 7.Be2 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Be2
+F | Classical: 6.Nf3 Nd7 7.Bd3 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3
+F | Classical: 6.Nf3 Nd7 7.Bc4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bc4
+F | Classical: 6.h4 h6 7.f4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 f4
+F | Classical: 6.h4 h6 7.Bc4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Bc4
+F | Classical: 6.h4 h6 7.N1e2 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 N1e2
+F | Classical: 5.Ng3 6.f4 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 f4
+F | Classical: 5.Nc5 6.Nf3 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc5 e5 Nf3
+F | Classical: 5.Nc5 6.dxe5 | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Nc5 e5 dxe5
+F | Advance: 6.O-O Nc6 7.Be3 | e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 O-O Nc6 Be3
+F | Advance: 4.Nf3 5.Be2 c5 6.dxc5 | e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 dxc5
+F | Advance: 4.Nf3 5.c3 | e4 c6 d4 d5 e5 Bf5 Nf3 e6 c3
+F | Advance: 4.Nf3 5.a3 | e4 c6 d4 d5 e5 Bf5 Nf3 e6 a3
+F | Advance: 4.Nc3 5.g4 6.Nge2 c5 7.Be3 | e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 Be3
+F | Advance: 4.Nc3 5.g4 6.Nge2 c5 7.dxc5 | e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 dxc5
+F | Advance: 4.Nc3 5.g4 6.Be3 | e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Be3
+F | Advance: 4.Nc3 5.Bd3 | e4 c6 d4 d5 e5 Bf5 Nc3 e6 Bd3
+F | Advance: 4.Bd3 5.Qxd3 e6 6.Nf3 | e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3
+F | Advance: 4.c4 5.Nf3 | e4 c6 d4 d5 e5 Bf5 c4 e6 Nf3
+F | Exchange: 4.Bd3 5.c3 6.Nf3 | e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Nf3
+F | Exchange: 4.c3 | e4 c6 d4 d5 exd5 cxd5 c3
+F | Exchange: 4.Bb5+ | e4 c6 d4 d5 exd5 cxd5 Bb5+
+F | Panov: 5.Nc3 6.Nf3 Be7 7.Bd3 | e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 Bd3
+F | Panov: 5.Nc3 6.Nf3 Be7 7.c5 | e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 c5
+F | Panov: 5.Nc3 6.cxd5 | e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 cxd5
+F | Fantasy: 4.Nd2 | e4 c6 d4 d5 f3 e6 Nd2
+F | Fantasy: 4.e5 | e4 c6 d4 d5 f3 e6 e5
+F | Fantasy: 4.exd5 | e4 c6 d4 d5 f3 e6 exd5
+F | Two Knights: 3.exd5 | e4 c6 Nc3 d5 exd5
+F | Two Knights: 3.Qf3 | e4 c6 Nc3 d5 Qf3
+F | Two Knights: 4.h3 5.gxf3 | e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 gxf3
+F | 2.d3 3.Nd2 e5 4.Ngf3 Bd6 5.g3 | e4 c6 d3 d5 Nd2 e5 Ngf3 Bd6 g3
+F | 2.Nf3 3.exd5 | e4 c6 Nf3 d5 exd5
+F | 2.Nf3 3.e5 | e4 c6 Nf3 d5 e5
+F | 2.c4 3.cxd5 | e4 c6 c4 d5 cxd5
+F | 2.b3 | e4 c6 b3
+F | 2.Bc4 | e4 c6 Bc4
+F | 2.Ne2 | e4 c6 Ne2

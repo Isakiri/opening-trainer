@@ -36,7 +36,10 @@ function analyse(fen, depth, mpv = 1) {
 }
 const COURSES = [
   { id: 'italian', name: 'The Italian Game', short: 'Italian Game', color: 'w', file: '/home/user/research/italian.final.txt', blurb: '1.e4 e5 2.Nf3 Nc6 3.Bc4 with the modern slow plan (c3, d3), plus answers to every Black second move.' },
+  { id: 'london', name: 'The London System', short: 'London System', color: 'w', file: '/home/user/research/london.final.txt', blurb: '1.d4 and 2.Bf4 with the solid e3, Nf3, c3, Bd3, Nbd2 setup against every Black defence.' },
+  { id: 'jobava', name: 'The Jobava London', short: 'Jobava London', color: 'w', file: '/home/user/research/jobava.final.txt', blurb: '1.d4, 2.Nc3 and 3.Bf4: the aggressive London with Nb5 jumps and f3-g4 attacks, plus answers to every Black reply.' },
   { id: 'modern', name: 'The Modern Defense', short: 'Modern Defense', color: 'b', file: '/home/user/research/modern.final.txt', blurb: '1...g6 and 2...Bg7 against everything, with the flexible Tiger setup (...d6, ...a6, ...b5).' },
+  { id: 'caro', name: 'The Caro-Kann Defense', short: 'Caro-Kann', color: 'b', file: '/home/user/research/caro.final.txt', blurb: '1...c6 and 2...d5 with the Classical 4...Bf5, plus answers to the Advance, Exchange, Panov and every sideline.' },
 ];
 (async () => {
   send('uci'); send('setoption name Threads value 4'); send('setoption name Hash value 1024'); send('isready');

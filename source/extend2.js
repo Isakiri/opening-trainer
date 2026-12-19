@@ -46,6 +46,7 @@ const uciMove = (g, u) => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promo
       const m = L.moves[i]; const fen = g.fen(); const turn = g.turn();
       if (turn === side) {
         const k = fkey(fen);
+        if (answer[k] === m.san) { const mv0 = g.move(m.san); res.push({ san: mv0.san, note: m.note }); continue; }
         if (answer[k] && answer[k] !== m.san) { log.push(`CONFLICT ${L.name} ${m.san} vs ${answer[k]} -> using ${answer[k]}`); const mv = g.move(answer[k]); res.push({ san: mv.san }); fixed = true; break; }
         const top = await analyse(fen, DEPTH, 3); const best = top[0];
         let mv; try { mv = g.move(m.san); } catch { mv = null; }

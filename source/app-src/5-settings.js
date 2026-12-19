@@ -51,7 +51,10 @@ function openSettings() {
         h('button', { class: 'btn sm', onclick: () => copyText(currentPgn() || '*', 'PGN') }, 'Copy PGN'),
         h('button', { class: 'btn sm', onclick: () => copyText(G.fens[G.view], 'FEN') }, 'Copy FEN'))] : null,
     h('h4', {}, 'Your progress'),
-    h('div', { class: 'setrow' }, h('div', { class: 'l' }, h('b', { 'data-synctext': '' }, Sync.label()), h('small', {}, inClaude() ? 'Inside Claude your progress follows your Claude account to any device.' : 'Progress saves automatically in this browser. Use a transfer code to move it to another device.'))),
+    h('div', { class: 'setrow' }, h('div', { class: 'l' }, h('b', { 'data-synctext': '' }, Sync.label()), h('small', {}, inClaude() ? 'Inside Claude your progress follows your Claude account to any device.' : Gist.on ? 'Every change is saved here and to a private Gist on your GitHub, so any browser you connect stays in step.' : 'Right now progress is saved in this browser only. Set up sync below to use it in every browser.'))),
+    inClaude() ? null : h('div', { class: 'setrow' }, h('div', { class: 'l' }, h('b', {}, 'Sync across browsers and devices'), h('small', { 'data-gist': '' }, Gist.label())),
+      Gist.on ? h('div', { style: 'display:flex;gap:6px' }, h('button', { class: 'btn sm', onclick: () => Gist.pull() }, 'Sync now'), h('button', { class: 'btn sm ghost', onclick: () => confirmBox('Stop syncing this browser?', 'Disconnect', () => { Gist.disconnect(); m.close(); openSettings(); }) }, 'Disconnect'))
+        : h('button', { class: 'btn sm pri', onclick: () => { m.close(); openGistSetup(); } }, 'Set up sync')),
     h('div', { class: 'sharebtns' },
       h('button', { class: 'btn sm', onclick: () => copyText(exportCode(), 'Transfer code') }, 'Copy transfer code'),
       h('button', { class: 'btn sm', onclick: () => openImport() }, 'Paste a code'),
@@ -75,4 +78,24 @@ function resetCourse(C) {
   for (const k of Object.keys(P.modes)) if (k.startsWith(C.id + ':')) P.modes[k] = 0;
   for (const k of Object.keys(P.mcards)) if (P.mcards[k].course === C.id) { P.mcards[k].upd = Date.now(); Sync.putM(P.mcards[k]); }
   saveP(); Sync.metaSoon(0); toast(`${C.short} reset`); openCourse(C);
+}
+
+function openGistSetup() {
+  const inp = h('input', { type: 'password', placeholder: 'Paste the token (starts with ghp_)', autocomplete: 'off', style: 'width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit' });
+  const msg = h('p', { class: 'desc' });
+  const go = h('button', { class: 'btn pri block', onclick: async () => {
+    if (!inp.value.trim()) return; go.disabled = true; msg.textContent = 'Connecting…';
+    const ok = await Gist.connect(inp.value);
+    if (ok) { m.close(); toast('Sync is on. Your progress is merged and saved to GitHub.'); rerender(); }
+    else { go.disabled = false; msg.textContent = Gist.state === 'bad' ? "GitHub didn't accept that token. Make sure the gist box was ticked." : "Couldn't reach GitHub. Check your connection and try again."; Gist.disconnect(); }
+  } }, 'Connect');
+  const m = openModal('Sync across browsers',
+    h('p', { class: 'desc' }, 'Your progress is kept in a private Gist on your own GitHub account. There is nothing else to sign up for. Do this once in each browser or device.'),
+    h('ol', { style: 'padding-left:20px;line-height:1.7;margin:14px 0' },
+      h('li', {}, h('a', { href: 'https://github.com/settings/tokens/new?scopes=gist&description=Line%20Lab%20sync', target: '_blank', rel: 'noopener' }, 'Open this GitHub page ↗'), ' (sign in if asked). The "gist" box is already ticked.'),
+      h('li', {}, 'Set Expiration to "No expiration", then press ', h('b', {}, 'Generate token'), ' at the bottom.'),
+      h('li', {}, 'Copy the token and paste it here. Keep it somewhere safe, like a note, to use in your other browsers.')),
+    inp, msg, h('div', { style: 'margin-top:12px' }, go),
+    h('p', { class: 'desc' }, 'The token only lets Line Lab read and write your gists. It stays in this browser and is sent only to GitHub.'));
+  setTimeout(() => inp.focus(), 50);
 }
