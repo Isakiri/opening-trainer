@@ -14,6 +14,7 @@ function go(view, arg) {
   try { history.replaceState(null, '', '#' + view + (arg && arg.id ? '/' + encodeURIComponent(arg.id) : '')); } catch {}
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
+function askYes(title, text, yes, fn) { const close = modal(title, h('p', {}, text), h('div', { class: 'row' }, h('button', { class: 'btn red', onclick: () => { close(); fn(); } }, yes))); }
 const Btn = (label, fn, cls = '') => h('button', { class: 'btn ' + cls, onclick: fn }, label);
 const pill = (t, cls = '') => h('span', { class: 'pill ' + cls }, t);
 
@@ -153,13 +154,19 @@ VIEWS.games = () => {
   const prog = h('div', { class: 'anprog' });
   const listEl = h('div', { class: 'glist' });
   main.append(h('h1', {}, 'Your games'), h('p', { class: 'lead' }, 'The tutor analyses every game with Stockfish, finds your mistakes and why they happened, and turns them into training.'),
-    h('div', { class: 'card importer' }, h('div', { class: 'row' }, site, user, cnt, Btn('Import', imp, 'pri'), Btn('Paste PGN', paste)), status), prog, listEl);
+    h('div', { class: 'card importer' }, h('div', { class: 'row' }, site, user, cnt, Btn('Import', imp, 'pri'), Btn('Paste PGN', paste), Btn('Load PGN file', loadFile)), status,
+      inClaude() ? h('p', { class: 'muted small' }, 'Inside Claude the page can\'t reach Lichess or Chess.com directly. Download your games as a PGN file instead (on Lichess: ', h('a', { href: 'https://lichess.org/api/games/user/' + encodeURIComponent(S.profile.lichess || 'YOUR_NAME') + '?max=50&clocks=true&opening=true', target: '_blank', rel: 'noopener' }, 'this link'), ' with your username; on Chess.com: your game archive → Download), then press Load PGN file. Or use the website version, which imports by username.') : null), prog, listEl);
+  function loadFile() {
+    const fi = h('input', { type: 'file', accept: '.pgn,.txt,application/x-chess-pgn,text/plain', multiple: true });
+    fi.onchange = async () => { let txt = ''; for (const f of fi.files) txt += '\n\n' + await f.text(); const me = S.profile.lichess || S.profile.chesscom; const list = splitPgns(txt).map(p => gameFromPgn(p, me)).filter(Boolean); if (!list.length) { toast('No games found in that file.'); return; } const n = addGames(list); status.textContent = `Added ${n} game${n === 1 ? '' : 's'}. Analysing in the background.`; renderList(); };
+    fi.click();
+  }
   function renderList() {
     const all = Object.values(S.games).sort((a, b) => b.ts - a.ts);
     listEl.innerHTML = '';
     if (!all.length) { listEl.append(h('p', { class: 'muted' }, 'No games yet. Import from Lichess or Chess.com, or paste a PGN.')); return; }
     for (const g of all) listEl.append(gameRow(g));
-    listEl.append(h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn sm red', onclick: () => { if (confirm('Remove all imported games from the tutor? Your plan and puzzle history stay.')) { for (const id of Object.keys(S.games)) Sync.delGame(id); S.games = {}; AN.queue = []; S.report = null; saveS(true); renderList(); } } }, 'Remove all games')));
+    listEl.append(h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn sm red', onclick: () => askYes('Remove all imported games?', 'Your plan and puzzle history stay.', 'Remove games', () => { for (const id of Object.keys(S.games)) Sync.delGame(id); S.games = {}; AN.queue = []; S.report = null; saveS(true); renderList(); }) }, 'Remove all games')));
   }
   function renderProg() {
     prog.innerHTML = '';
@@ -390,7 +397,7 @@ VIEWS.settings = () => {
       h('div', { class: 'opt' }, h('label', {}, 'Where your progress is saved', h('small', {}, Sync.label()))),
       h('div', { class: 'opt' }, h('label', {}, 'Back up', h('small', {}, 'Profile, games, analysis, plan and puzzle history in one file')), Btn('Download', () => download(`chess-tutor-backup-${today()}.json`, JSON.stringify({ app: 'chess-tutor', v: 1, state: S, settings: { ...SET, aiKey: '' } })), 'sm')),
       h('div', { class: 'opt' }, h('label', {}, 'Restore', h('small', {}, 'Load a backup file (merges games)')), Btn('Load file', restore, 'sm')),
-      h('div', { class: 'opt' }, h('label', {}, 'Start over', h('small', {}, 'Deletes everything in this browser')), h('button', { class: 'btn sm red', onclick: () => { if (confirm('Delete all tutor data in this browser?')) { for (const id of Object.keys(S.games)) Sync.delGame(id); S = {}; normState(); saveS(true); go('home'); } } }, 'Reset'))),
+      h('div', { class: 'opt' }, h('label', {}, 'Start over', h('small', {}, 'Deletes everything in this browser')), h('button', { class: 'btn sm red', onclick: () => askYes('Delete all tutor data?', 'Games, report, plan and puzzle history will be deleted.', 'Delete everything', () => { for (const id of Object.keys(S.games)) Sync.delGame(id); S = {}; normState(); saveS(true); go('home'); }) }, 'Reset'))),
     h('p', { class: 'muted small' }, 'Engine: Stockfish 19 (GPL-3.0). Board: chessground (GPL-3.0). Rules: chess.js (BSD-2). Pieces: cburnett.'));
 };
 function promptEditor() {
