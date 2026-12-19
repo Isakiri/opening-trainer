@@ -170,6 +170,9 @@ cg-board square.hover-sq{background-color:rgba(255,214,0,.55)}
 .evalbar span{position:absolute;left:0;right:0;font-size:8.5px;font-weight:800;text-align:center}
 .evalbar span.lo{bottom:3px;color:#222}.evalbar span.hi{top:3px;color:#eee}
 .evalbar.flip span.lo{bottom:auto;top:3px}.evalbar.flip span.hi{top:auto;bottom:3px}
+.btools{display:flex;justify-content:flex-end;margin-top:-2px}
+.lichess{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+.lichess:hover{color:#fff;border-color:var(--line2)}
 .pbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--accentbg);border:1px solid rgba(59,130,246,.4);padding:6px 10px;font-size:13px;border-radius:var(--r)}
 .nav,.nav2{display:flex;gap:6px;align-items:center}
 .nav .btn{flex:1}

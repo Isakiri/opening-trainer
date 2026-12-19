@@ -3,6 +3,7 @@
 function dests(g) { const d = new Map(); for (const m of g.moves({ verbose: true })) { if (!d.has(m.from)) d.set(m.from, []); d.get(m.from).push(m.to); } return d; }
 const BRUSH = { green: 'green', red: 'red', blue: 'blue', yellow: 'yellow' };
 const GLYPH = { best: '★', brilliant: '!!', good: '!', inaccuracy: '?!', mistake: '?', blunder: '??' };
+function lichessUrl(fen, orient) { return 'https://lichess.org/analysis/standard/' + encodeURI(fen.replace(/ /g, '_')) + '?color=' + (orient === 'b' ? 'black' : 'white'); }
 function Board(el, { orientation = 'w', onMove, coords = SET.coords } = {}) {
   const wrap = h('div', { class: 'bwrap' });
   const evalbar = h('div', { class: 'evalbar', hidden: !SET.showEval }, h('i'), h('span'));
@@ -10,7 +11,9 @@ function Board(el, { orientation = 'w', onMove, coords = SET.coords } = {}) {
   const pbar = h('div', { class: 'pbar', hidden: true });
   const badgeEl = h('div', { class: 'badge', hidden: true });
   wrap.append(evalbar, h('div', { class: 'bsq' }, boardEl, badgeEl));
-  el.append(wrap, pbar);
+  const lichess = h('a', { class: 'lichess', target: '_blank', rel: 'noopener', title: 'Open this position on Lichess\'s analysis board', onclick: () => { lichess.href = lichessUrl(B.shownFen || B.state.fen, B.orientation()); } }, 'Analyse on Lichess ↗');
+  lichess.href = 'https://lichess.org/analysis';
+  el.append(wrap, h('div', { class: 'btools' }, lichess), pbar);
   const cg = Chessground(boardEl, {
     orientation: colorName(orientation), coordinates: coords, animation: { duration: 200 },
     highlight: { lastMove: true, check: true }, premovable: { enabled: false },
@@ -20,7 +23,7 @@ function Board(el, { orientation = 'w', onMove, coords = SET.coords } = {}) {
   const B = {
     cg, el: boardEl, onMove, state: { fen: START, last: null, movable: null }, previewing: false, pinned: false,
     set(fen, last, movable) {
-      this.state = { fen, last, movable }; if (this.previewing) return;
+      this.state = { fen, last, movable }; if (this.previewing) return; this.shownFen = fen;
       const g = new Chess(fen);
       cg.set({ fen, lastMove: last || undefined, turnColor: colorName(g.turn()), check: g.inCheck() ? colorName(g.turn()) : false,
         movable: { color: movable ? colorName(movable) : undefined, dests: movable ? dests(g) : new Map() } });
@@ -47,7 +50,7 @@ function Board(el, { orientation = 'w', onMove, coords = SET.coords } = {}) {
     preview(fen, last, label, pin) {
       if (!fen) { if (!this.pinned) this.restore(); return; }
       this.previewing = true; this.pinned = !!pin || this.pinned && false; badgeEl.hidden = true;
-      if (pin) this.pinned = true;
+      if (pin) this.pinned = true; this.shownFen = fen;
       const g = new Chess(fen);
       cg.set({ fen, lastMove: last || undefined, check: g.inCheck() ? colorName(g.turn()) : false, movable: { color: undefined, dests: new Map() } });
       pbar.hidden = false; pbar.innerHTML = '';
@@ -55,7 +58,7 @@ function Board(el, { orientation = 'w', onMove, coords = SET.coords } = {}) {
     },
     restore(force) {
       if (!this.previewing) return; if (this.pinned && !force) return;
-      this.previewing = false; this.pinned = false; pbar.hidden = true;
+      this.previewing = false; this.pinned = false; pbar.hidden = true; this.shownFen = this.state.fen;
       this.set(this.state.fen, this.state.last, this.state.movable); this.paint();
     },
     setEval(cp) {
