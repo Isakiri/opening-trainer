@@ -209,7 +209,7 @@ function moveIdeas(fen, uci, opts = {}) {
     const mt = detectMotifs(fen, opts.line, opts.finalCp);
     const k = mainTheme(mt.motifs.filter(x => x !== 'hanging piece' && x !== 'sacrifice' || x === 'sacrifice' && !m.captured));
     if (k !== 'positional' && k !== 'wins material' && !(k === 'mate' && m.san.includes('#'))) I.push(k === 'sacrifice' ? 'is a sacrifice that pays off later in the line' : `sets up ${HINT_PHRASE[k] || k}${mt.notes.length ? ' (' + mt.notes[0] + ')' : ''}`);
-    if (mt.motifs.includes('wins material') && mt.materialGain >= 2 && !I.some(x => x.startsWith('takes'))) I.push(`wins material by force (about ${mt.materialGain} point${mt.materialGain === 1 ? '' : 's'})`);
+    if (mt.motifs.includes('wins material') && mt.materialGain >= 2 && opts.finalCp != null && (me === 'w' ? opts.finalCp : -opts.finalCp) >= 150 && !I.some(x => x.startsWith('takes'))) I.push(`wins material by force (about ${mt.materialGain} point${mt.materialGain === 1 ? '' : 's'})`);
   }
   return [...new Set(I)];
 }
