@@ -85,7 +85,7 @@ function CoachPanel(ctx, opts = {}) {
   const lvlSel = h('select', { class: 'sm', 'aria-label': 'How much detail', title: 'How much detail', onchange: () => { SET.level = lvlSel.value; saveSet(); toast(`Coach: ${LEVELS[SET.level].name.toLowerCase()} answers`); } },
     Object.entries(LEVELS).map(([k, s]) => h('option', { value: k }, s.name)));
   lvlSel.value = lvl();
-  let busy = false, hintFen = null, hintLevel = 0, quiz = null;
+  let busy = false, hintFen = null, hintLevel = 0, quiz = null, chatFen = null;
   const el = h('div', { class: 'coachp' },
     h('div', { class: 'coach-head' }, h('b', {}, 'Coach'), h('span', { class: 'pill eng' }, 'Stockfish 19'), h('span', { class: 'sp' }), lvlSel),
     log, quick, h('form', { class: 'ask', onsubmit: e => { e.preventDefault(); send(input.value); } }, input, sendBtn));
@@ -130,6 +130,8 @@ function CoachPanel(ctx, opts = {}) {
   }
   async function run(label, kind, extra, note) {
     if (busy) return;
+    if (chatFen && ctx.fen() !== chatFen) log.innerHTML = ''; // a new position: start a fresh conversation
+    chatFen = ctx.fen();
     bubble('user', label);
     const body = h('div', { class: 'body' }, h('span', { class: 'typing' }, 'Stockfish is thinking…'));
     const msg = bubble('coach', body);
@@ -155,6 +157,7 @@ function CoachPanel(ctx, opts = {}) {
     if (busy || !ctx.startQuiz) return;
     const fen = ctx.fen(); const g = new Chess(fen); if (g.isGameOver()) return;
     quiz = { fen, tries: 0 };
+    if (chatFen && fen !== chatFen) log.innerHTML = ''; chatFen = fen;
     bubble('user', 'Quiz me');
     bubble('coach', renderCoachText(`**Your turn.** Find the best move for ${sideName(g.turn())} and play it on the board. Check the forcing moves first: checks, captures and threats.`, ctx));
     setQuick([['Hint', () => run('Hint', 'hint')], ['Give up', () => { endQuiz(); run('Show me the answer', 'best'); }], ['Stop quiz', () => { endQuiz(); defaultQuick(); }, 'ghost']]);

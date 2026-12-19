@@ -157,8 +157,9 @@ VIEWS.ton = () => {
   const board = Board(L.left, { onMove: (o, d) => onMove(o, d) });
   const msg = h('div', { class: 'pmsg' }), acts = h('div', { class: 'row' }), score = h('div', { class: 'muted small' });
   L.panel.append(msg, acts, score);
+  const coachHost = h('div'); L.right.append(coachHost);
   async function next() {
-    acts.innerHTML = ''; msg.textContent = 'Finding a position…'; board.clearDraw();
+    acts.innerHTML = ''; coachHost.innerHTML = ''; msg.textContent = 'Finding a position…'; board.clearDraw();
     const wantYes = Math.random() < 0.5 || !cand.no.length;
     for (let tries = 0; tries < 8; tries++) {
       const src = (wantYes ? cand.yes : cand.no).shift() || cand.yes.shift() || cand.no.shift(); if (!src) break;
@@ -192,7 +193,7 @@ VIEWS.ton = () => {
       h('br'), goodMove ? `Your ${m.san} was ${r.moves[0].grade}.` : `Your ${m.san} was a ${r.moves[0].grade} (${r.moves[0].score}).`,
       !st.tactic && !st.call ? '' : !st.tactic ? h('div', { class: 'small muted' }, 'Lesson: looking for tactics is right, but when there isn\'t one, a calm improving move beats a forced attack.') : !st.call ? h('div', { class: 'small muted' }, 'Lesson: before every move, check all checks, captures and threats. That\'s how you spot these in games.') : null);
     board.draw([{ from: best.pv[0].slice(0, 2), to: best.pv[0].slice(2, 4), color: 'green' }], []);
-    acts.innerHTML = ''; acts.append(Btn('Next position', next, 'pri sm'), Btn('Explain', () => { const host = h('div'); L.right.append(host); const c = CoachPanel(boardCtx(board, () => st.fen, 'a "tactic or not?" exercise')); host.append(c.el); c.send(st.tactic ? 'Explain the tactic in this position and how I could have spotted it.' : 'Why is there no tactic here, and what is the best plan?', 'pos'); }, 'sm'));
+    acts.innerHTML = ''; acts.append(Btn('Next position', next, 'pri sm'), Btn('Explain', () => { coachHost.innerHTML = ''; const host = coachHost; const c = CoachPanel(boardCtx(board, () => st.fen, 'a "tactic or not?" exercise')); host.append(c.el); c.send(st.tactic ? 'Explain the tactic in this position and how I could have spotted it.' : 'Why is there no tactic here, and what is the best plan?', 'pos'); }, 'sm'));
     score.textContent = `${S.ton.ok}/${S.ton.n} right overall`;
   }
   next();
