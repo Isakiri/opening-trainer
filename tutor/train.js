@@ -88,7 +88,7 @@ VIEWS.puzzles = ({ src = 'mine' } = {}) => {
     planTick(src === 'punish' ? 'punish' : 'puzzles'); logActivity('puzzles', 0);
     const th = p.motifs && p.motifs.length ? p.motifs.map(x => MOTIF_NICE[x] || x).join(', ') : null;
     msg.innerHTML = ''; msg.append(h('b', { class: 'okc' }, `✓ Solved with ${san}. `), th ? `Theme: ${th}. ` : '', p.src === 'mine' ? 'Next time this pattern comes up in a game, you\'ll know it.' : '');
-    acts.innerHTML = ''; acts.append(Btn('Next puzzle', next, 'pri sm'), Btn('Why does it work?', () => openCoach(`Why does ${san} work in this puzzle? What's the pattern I should remember?`), 'sm'), p.gameId && S.games[p.gameId] ? Btn('See the game', () => go('review', { id: p.gameId }), 'sm ghost') : null);
+    acts.innerHTML = ''; acts.append(Btn('Next puzzle', next, 'pri sm'), Btn('Why does it work?', () => openCoach(`Why does ${san} work in this puzzle? What's the pattern I should remember?`), 'sm'), p.gameId && S.games[p.gameId] ? Btn('See the game', () => go('review', { id: p.gameId }), 'sm ghost') : '');
     score.textContent = `This session: ${solvedNow}/${tried} solved first try`;
   }
   function openCoach(q) {
@@ -191,7 +191,7 @@ VIEWS.ton = () => {
     msg.innerHTML = '';
     msg.append(h('b', { class: rightCall ? 'okc' : 'badc' }, rightCall ? '✓ Right call. ' : '✗ Wrong call. '), st.tactic ? `There was a tactic: ${sanLineText(st.fen, best.san.slice(0, 4))} (${st.mt.motifs.map(x => MOTIF_NICE[x] || x).join(', ').toLowerCase()}). ` : `No tactic here. A good move was ${best.san[0]}${st.a.lines[1] ? ' or ' + st.a.lines[1].san[0] : ''}. `,
       h('br'), goodMove ? `Your ${m.san} was ${r.moves[0].grade}.` : `Your ${m.san} was a ${r.moves[0].grade} (${r.moves[0].score}).`,
-      !st.tactic && !st.call ? '' : !st.tactic ? h('div', { class: 'small muted' }, 'Lesson: looking for tactics is right, but when there isn\'t one, a calm improving move beats a forced attack.') : !st.call ? h('div', { class: 'small muted' }, 'Lesson: before every move, check all checks, captures and threats. That\'s how you spot these in games.') : null);
+      !st.tactic && !st.call ? '' : !st.tactic ? h('div', { class: 'small muted' }, 'Lesson: looking for tactics is right, but when there isn\'t one, a calm improving move beats a forced attack.') : !st.call ? h('div', { class: 'small muted' }, 'Lesson: before every move, check all checks, captures and threats. That\'s how you spot these in games.') : '');
     board.draw([{ from: best.pv[0].slice(0, 2), to: best.pv[0].slice(2, 4), color: 'green' }], []);
     acts.innerHTML = ''; acts.append(Btn('Next position', next, 'pri sm'), Btn('Explain', () => { coachHost.innerHTML = ''; const host = coachHost; const c = CoachPanel(boardCtx(board, () => st.fen, 'a "tactic or not?" exercise')); host.append(c.el); c.send(st.tactic ? 'Explain the tactic in this position and how I could have spotted it.' : 'Why is there no tactic here, and what is the best plan?', 'pos'); }, 'sm'));
     score.textContent = `${S.ton.ok}/${S.ton.n} right overall`;

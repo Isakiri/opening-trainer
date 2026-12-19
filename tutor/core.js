@@ -5,6 +5,9 @@ const Chessground = window.Chessground;
 
 /* ================= helpers ================= */
 const $ = s => document.querySelector(s);
+// append() would print "null"/"false" for skipped optional parts; drop them everywhere
+{ const ap = Element.prototype.append; Element.prototype.append = function (...k) { return ap.apply(this, k.filter(x => x != null && x !== false)); };
+  const fp = DocumentFragment.prototype.append; DocumentFragment.prototype.append = function (...k) { return fp.apply(this, k.filter(x => x != null && x !== false)); }; }
 const h = (tag, attrs, ...kids) => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
